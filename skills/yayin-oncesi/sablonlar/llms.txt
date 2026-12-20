@@ -1,0 +1,23 @@
+# [Site / Kurum adı]
+
+> [Bir-iki cümlelik özet: kim olduğunuz, ne sunduğunuz, kime hizmet verdiğiniz, nerede.]
+
+<!-- ŞABLON: köşeli parantezleri doldurun, bu yorumu silin. llms.txt isteğe bağlıdır;
+     Google Arama kullanmaz. Yalnız herkese açık ve güncel sayfalara bağlantı verin. -->
+
+[İsteğe bağlı: ürün/hizmet hakkında kısa ek bilgi, sık sorulan bir sorunun cevabı vb.]
+
+## Ana sayfalar
+
+- [Hakkımızda](https://[alan-adi]/[hakkimizda]): [Kısa açıklama]
+- [Hizmetler / Ürünler](https://[alan-adi]/[hizmetler]): [Kısa açıklama]
+- [İletişim](https://[alan-adi]/[iletisim]): [Adres, telefon, e-posta sayfası]
+
+## Belgeler
+
+- [Sık sorulan sorular](https://[alan-adi]/[sss]): [Kısa açıklama]
+- [Kişisel verilerin korunması](https://[alan-adi]/[kvkk]): Aydınlatma metni ve çerez politikası
+
+## Optional
+
+- [Blog](https://[alan-adi]/[blog]): [Kısa açıklama]

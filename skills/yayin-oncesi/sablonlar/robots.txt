@@ -1,0 +1,33 @@
+# ŞABLON — [alan-adi] yerine gerçek alan adını yazın, sonra bu satırı silin.
+# Staging/önizleme ortamında bu dosyayı KULLANMAYIN; orada "Disallow: /" ve
+# X-Robots-Tag: noindex kullanın ve prod build'ine sızmadığını kontrol edin.
+
+User-agent: *
+Allow: /
+# İçerik kullanım tercihi (Content Signals). Anahtarlar: search, ai-input, ai-train;
+# değerler: yes / no. Yazmadığınız anahtar için tercih bildirilmemiş sayılır.
+# Örnek — aramada ve AI yanıtlarında görün, model eğitimine izin verme:
+# Content-Signal: search=yes, ai-input=yes, ai-train=no
+# Taranmaması gereken yollar (örnekler — sitenize göre düzenleyin veya silin):
+# Disallow: /admin/
+# Disallow: /sepet/
+# Disallow: /arama?
+
+# Yapay zekâ tarayıcıları — bilinçli karar verin. Varsayılan: izin (yukarıdaki * grubu).
+# Aşağıdakiler EĞİTİM tarayıcılarıdır; engellemek AI arama yanıtlarında görünmeyi etkilemez.
+# AI ARAMA tarayıcılarını (OAI-SearchBot, Claude-SearchBot, PerplexityBot…) engellemek ise
+# AI yanıtlarında görünmeyi etkiler. Eğitimde kullanılmasını istemiyorsanız ilgili
+# blokların başındaki # işaretini kaldırın. Google-Extended, Google Arama'yı etkilemez.
+# User-agent: GPTBot
+# Disallow: /
+#
+# User-agent: ClaudeBot
+# Disallow: /
+#
+# User-agent: Google-Extended
+# Disallow: /
+#
+# User-agent: CCBot
+# Disallow: /
+
+Sitemap: https://[alan-adi]/sitemap.xml

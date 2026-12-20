@@ -16,6 +16,7 @@ Kısaltma: `C/` = `packages/contracts/src/`, `R/` = `packages/role/src/`. Adı b
 | `@ofis/cep` (`apps/cep`) | `apps/cep/index.html` → `apps/cep/src/main.tsx` | `apps/cep/test/` | `pnpm --filter @ofis/cep test` | Meanval Cep PWA (telefon) |
 | `@ofis/sahte-cli` (`tools/sahte-cli`) | `tools/sahte-cli/src/index.ts`; bin: `sahte-claude`/`sahte-codex`/`sahte-agy` → `tools/sahte-cli/bin/` | `tools/sahte-cli/test/` | `pnpm --filter @ofis/sahte-cli test` | Sahte sağlayıcı CLI (ağsız test) |
 | `tools/ofis-mac` (npm paketi değil) | `tools/ofis-mac/Sources/ofis-mac/main.swift` | yok | — | EventKit takvim/anımsatıcı okuma yardımcısı |
+| `skills/yayin-oncesi` (Claude Code skill, npm paketi değil) | `skills/yayin-oncesi/SKILL.md`; betikler `skills/yayin-oncesi/scripts/` | yok (betikler `bash -n` ile denetlenir) | — | Yayın öncesi kontrol skill’i; `~/.claude/skills/` altına kopyalanır, SEO rol şablonu buna yönlendirir |
 
 Not: `@ofis/host` → `docs/harita/host.md`, `@ofis/desktop` → `docs/harita/masaustu.md`, RPC listesi → `docs/harita/rpc.md`, veri → `docs/harita/veri-ofis-db.md`, `docs/harita/veri-kisisel.md`. İki tsconfig çalıştıran typecheck: mobil-protokol (`tsconfig.json` + `tsconfig.tarayici.json`), cep (`tsconfig.json` + `tsconfig.sw.json`).
 

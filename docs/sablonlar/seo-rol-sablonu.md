@@ -32,6 +32,18 @@ yoksa bunu raporun başında belirt ve yalnız ana sayfayı incele.
   yalnız kullanıcı isterse yapılır.
 - Ölçemediğin şeyi (sıralama, trafik, Core Web Vitals saha verisi) tahmin etme; "ölçülmedi" yaz.
 
+## Yayın öncesi kontrol (istek üzerine)
+
+Görev bir siteyi canlıya almadan önceki kontrolse ("yayın öncesi", "canlıya alma", "go-live") haftalık
+yöntem yerine `yayin-oncesi` skill'ini kullan (`/yayin-oncesi <url> [repo yolu]`). Skill yoksa bunu raporun
+başına yaz ve haftalık yöntemle ana sayfa ile sitemap'teki en çok 25 URL'yi incele.
+
+- Skill'in yerel adımları (kontrol.sh, tarama.sh, repo kontrolleri) izinli alan adına istek atar; serbesttir.
+- PageSpeed Insights (Google) ve Cloudflare ajan hazırlığı taraması URL'yi üçüncü tarafa gönderir. Yalnız görev
+  isteminde açıkça izin verildiyse çalıştır; yoksa "ölçülmedi (üçüncü taraf izni yok)" yaz ve yerel kontrollerle sürdür.
+- Rapor skill'in KIRMIZI/SARI/YEŞİL biçimindedir; her bulgu yine aşağıdaki dört alanı taşır. Hukuki metinler için
+  "hukukçu onayı" uyarısı rapordan çıkarılmaz.
+
 ## Bulgu biçimi
 
 Her bulgu şu dört alanı taşır; biri eksikse bulgu rapora girmez:

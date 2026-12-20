@@ -104,6 +104,21 @@ Bunlar yapılandırılmadan uygulama yine açılır; ilgili modül kapalı kalı
 
 Röle kurulumu ve ortam değişkenleri: `packages/role/README.md`.
 
+## Birlikte gelen skill: yayın öncesi kontrol
+
+`skills/yayin-oncesi/`, bir siteyi canlıya almadan önce hukuki (KVKK, çerez, e-ticaret), SEO/GEO, performans,
+güvenlik ve ajan hazırlığı kontrolü yapan bir Claude Code skill'idir; KIRMIZI/SARI/YEŞİL Türkçe rapor verir.
+Ofisteki Claude çalışanları ve gömülü terminal kullanıcı skill'lerini yüklediği için kurulduktan sonra orada da
+kullanılır; SEO rol şablonu (`docs/sablonlar/seo-rol-sablonu.md`) yayın öncesi işlerde bu skill'e yönlendirir.
+
+```bash
+cp -R skills/yayin-oncesi ~/.claude/skills/
+# Claude Code içinde: /yayin-oncesi https://site.com [repo yolu]
+```
+
+Ayrıntı ve isteğe bağlı araçlar (claude-seo, PageSpeed anahtarı, Cloudflare ajan hazırlığı MCP'si):
+`skills/yayin-oncesi/KURULUM.md`. Skill hukuki görüş değildir; metinleri bir KVKK hukukçusuna onaylatın.
+
 ## Katkı
 
 `CONTRIBUTING.md`. Kod haritası için `docs/harita/README.md` ile başla.
