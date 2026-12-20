@@ -1,0 +1,53 @@
+/* Proje klasörü satırı + defter; yalnız --t-* jetonları. */
+.klasor-satiri { display: flex; flex-direction: column; gap: 6px; min-width: 0; margin-block: 6px; }
+.klasor-ust { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+.klasor-yol { flex: 1 1 8rem; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--t-soluk); }
+.klasor-form { display: flex; flex-direction: column; gap: 4px; }
+.klasor-form input[type="text"], .klasor-form input:not([type]) { inline-size: 100%; box-sizing: border-box; }
+.klasor-onay { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+
+.defter { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin-block-start: 8px; }
+.defter-cipler { max-inline-size: 100%; }
+.defter-cip { max-inline-size: 100%; min-width: 0; }
+.defter-cip strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; min-width: 0; }
+.defter-cip-etiket { color: var(--t-soluk); }
+.defter-zaman-metin { margin-inline-start: auto; font-size: 12px; color: var(--t-soluk); }
+.defter-eylemler { display: inline-flex; gap: 4px; }
+.defter-govde { margin: 4px 0 0; font-size: 13px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.defter-ozet { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-block-start: 4px; font-size: 12px; color: var(--t-soluk); min-width: 0; }
+.defter-parcalar { overflow-wrap: anywhere; }
+.defter-ozet .ipucu-sarmal { display: inline-block; }
+.defter-ozet .ipucu-tetik { display: inline-flex; inline-size: auto; }
+
+.defter-form { display: flex; flex-direction: column; gap: 4px; padding: 10px; border: 1px solid var(--t-cizgi); border-radius: 8px; background: var(--t-yuzey-2); }
+.defter-form input, .defter-form select, .defter-form textarea { inline-size: 100%; box-sizing: border-box; }
+.defter-form-satir { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 8px; }
+.defter-form-eylem { display: flex; gap: 6px; margin-block-start: 6px; }
+
+.pano-karti.pano-vurgu { outline: 2px solid var(--t-odak); outline-offset: 2px; transition: outline-color .3s; }
+
+.coolify-satiri { display: flex; flex-direction: column; gap: 4px; min-width: 0; margin-block: 6px; }
+.coolify-satiri select { max-inline-size: 100%; }
+.coolify-onay { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.coolify-onay p { margin: 0; font-size: 12px; overflow-wrap: anywhere; }
+
+/* Yaşam döngüsü önerileri: sayaçlı açılır bölüm, yoğun kart. */
+.pano-oneri-bolum { margin-bottom: 12px; }
+.pano-oneri-baslik { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.pano-oneri-baslik h3 { margin: 0; }
+.pano-oneri-baslik button { margin-inline-start: auto; }
+.pano-oneri { padding: 10px 12px; margin: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.pano-oneri p { margin: 0; font-size: 13px; }
+.pano-oneri-ust { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 8px; min-width: 0; }
+.pano-oneri-ust strong { overflow-wrap: anywhere; }
+.pano-oneri-eylem { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 4px; }
+.pano-oneri-sorma { border-color: transparent; color: var(--t-soluk); margin-inline-start: auto; }
+
+/* Boş sütun kompakt. */
+.pano-sutun .t-bos { padding: 12px 8px; border: 0; background: transparent; }
+.pano-sutun .t-yukleniyor { padding: 8px 4px; }
+.pano-sutun { min-height: 0; }
+
+/* Başlık satırı tek hizada. */
+.proje-pano .sekme-basligi { flex-wrap: wrap; row-gap: 8px; }
+.proje-pano .sekme-basligi > * { margin-block: 0; }

@@ -1,0 +1,24 @@
+{
+  "name": "@ofis/sahte-cli",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "@ofis/kaynak": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "bin": {
+    "sahte-claude": "bin/claude",
+    "sahte-codex": "bin/codex",
+    "sahte-agy": "bin/agy"
+  }
+}

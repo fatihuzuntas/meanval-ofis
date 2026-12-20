@@ -1,0 +1,129 @@
+{
+  "_meta": {
+    "endpoint": "POST /graphql (viewer.contributionsCollection)",
+    "note": "Redakte yanit sekli ornegi; her alt listeden en fazla 2 ornek + 1 yil siniri hata ornegi."
+  },
+  "data": {
+    "viewer": {
+      "login": "<HESAP_ID>",
+      "contributionsCollection": {
+        "startedAt": "2025-11-15T21:00:00Z",
+        "endedAt": "2026-11-22T20:59:59Z",
+        "contributionYears": [
+          2026,
+          2025,
+          2024,
+          2023,
+          2022,
+          2021,
+          2020
+        ],
+        "hasAnyContributions": true,
+        "hasAnyRestrictedContributions": true,
+        "restrictedContributionsCount": 2495,
+        "totalCommitContributions": 8,
+        "totalPullRequestContributions": 0,
+        "totalIssueContributions": 2,
+        "totalRepositoryContributions": 7,
+        "totalRepositoriesWithContributedCommits": 3,
+        "totalRepositoriesWithContributedPullRequests": 0,
+        "repositoryContributions": {
+          "totalCount": 7,
+          "pageInfo": {
+            "hasNextPage": false,
+            "endCursor": "<CURSOR_REDAKTE>"
+          },
+          "nodes": [
+            {
+              "occurredAt": "2026-10-26T13:28:05Z",
+              "repository": {
+                "id": "R_kgDO<REDAKTE_RC_1>",
+                "nameWithOwner": "<HESAP_ID>/<YENI_REPO_1>",
+                "owner": {
+                  "login": "<HESAP_ID>",
+                  "__typename": "User"
+                },
+                "viewerPermission": "ADMIN",
+                "isPrivate": false,
+                "isFork": true,
+                "isArchived": false,
+                "pushedAt": "2026-09-27T14:42:41Z"
+              }
+            },
+            {
+              "occurredAt": "2026-10-26T13:27:20Z",
+              "repository": {
+                "id": "R_kgDO<REDAKTE_RC_2>",
+                "nameWithOwner": "<HESAP_ID>/<YENI_REPO_2>",
+                "owner": {
+                  "login": "<HESAP_ID>",
+                  "__typename": "User"
+                },
+                "viewerPermission": "ADMIN",
+                "isPrivate": false,
+                "isFork": true,
+                "isArchived": false,
+                "pushedAt": "2026-10-16T12:06:16Z"
+              }
+            }
+          ]
+        },
+        "commitContributionsByRepository": [
+          {
+            "contributions": {
+              "totalCount": 4
+            },
+            "repository": {
+              "id": "R_kgDO<REDAKTE_CC_1>",
+              "nameWithOwner": "<HESAP_ID>/<KATKI_REPO_1>",
+              "owner": {
+                "login": "<HESAP_ID>",
+                "__typename": "User"
+              },
+              "viewerPermission": "ADMIN",
+              "isPrivate": false,
+              "isFork": false,
+              "isArchived": false,
+              "pushedAt": "2026-03-14T02:00:43Z"
+            }
+          },
+          {
+            "contributions": {
+              "totalCount": 3
+            },
+            "repository": {
+              "id": "R_kgDO<REDAKTE_CC_2>",
+              "nameWithOwner": "<HESAP_ID>/<KATKI_REPO_2>",
+              "owner": {
+                "login": "<HESAP_ID>",
+                "__typename": "User"
+              },
+              "viewerPermission": "ADMIN",
+              "isPrivate": false,
+              "isFork": false,
+              "isArchived": false,
+              "pushedAt": "2026-04-08T23:41:32Z"
+            }
+          }
+        ],
+        "pullRequestContributionsByRepository": []
+      }
+    }
+  },
+  "overOneYearErrorSample": [
+    {
+      "type": "VALIDATION",
+      "path": [
+        "viewer",
+        "contributionsCollection"
+      ],
+      "locations": [
+        {
+          "line": 5,
+          "column": 5
+        }
+      ],
+      "message": "The total time spanned by 'from' and 'to' must not exceed 1 year"
+    }
+  ]
+}

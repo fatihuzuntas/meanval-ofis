@@ -1,0 +1,35 @@
+{
+  "name": "@ofis/host",
+  "version": "0.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "@ofis/kaynak": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "build": "tsc -p tsconfig.build.json",
+    "bundle": "node esbuild.config.mjs",
+    "test:paket": "node esbuild.config.mjs && OFIS_PAKET_TESTI=1 vitest run test/terminal/paketBundle.test.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "0.3.330",
+    "@masonator/coolify-mcp": "3.10.1",
+    "@ofis/contracts": "workspace:*",
+    "@ofis/mobil-protokol": "workspace:*",
+    "@xterm/headless": "6.0.0",
+    "node-pty": "1.1.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@ofis/role": "workspace:*",
+    "esbuild": "^0.28.2"
+  }
+}

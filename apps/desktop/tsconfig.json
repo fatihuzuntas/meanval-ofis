@@ -1,0 +1,5 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "include": ["src", "test", "vitest.config.ts", "vite.config.ts", "vite.preload.config.ts"],
+  "exclude": ["src/renderer", "test/renderer"]
+}

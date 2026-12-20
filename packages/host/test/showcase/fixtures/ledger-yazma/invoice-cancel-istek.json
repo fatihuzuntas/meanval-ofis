@@ -1,0 +1,5 @@
+{
+  "mutation_key": "fatura:iptal:0001",
+  "expected_revision": 2,
+  "reason": "Belge yeniden düzenlenecek"
+}

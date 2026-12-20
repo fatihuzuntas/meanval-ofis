@@ -1,0 +1,32 @@
+{
+  "_meta": {
+    "command": "gh repo list --limit 1000 --json id,nameWithOwner,isFork,isArchived,isPrivate,owner,pushedAt",
+    "note": "Redakte yanit sekli ornegi (2 kayit); varsayilan limit 30, yalniz sahip olunan repolari doner."
+  },
+  "samples": [
+    {
+      "id": "R_kgDO<REDAKTE_1>",
+      "isArchived": false,
+      "isFork": false,
+      "isPrivate": true,
+      "nameWithOwner": "<HESAP_ID>/<REPO_1>",
+      "owner": {
+        "id": "U_kgDO<HESAP_ID>",
+        "login": "<HESAP_ID>"
+      },
+      "pushedAt": "2026-11-22T04:02:57Z"
+    },
+    {
+      "id": "R_kgDO<REDAKTE_2>",
+      "isArchived": false,
+      "isFork": false,
+      "isPrivate": true,
+      "nameWithOwner": "<HESAP_ID>/<REPO_2>",
+      "owner": {
+        "id": "U_kgDO<HESAP_ID>",
+        "login": "<HESAP_ID>"
+      },
+      "pushedAt": "2026-11-22T03:51:14Z"
+    }
+  ]
+}

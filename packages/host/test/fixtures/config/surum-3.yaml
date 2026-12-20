@@ -1,0 +1,22 @@
+# Eski surum 3 ornegi (kurum alani yok)
+surum: 3
+ofis:
+  ad: "Meanval Ofis"
+  saatDilimi: Europe/Istanbul
+projeler:
+  crm-vitrin:
+    yol: ~/Documents/Projelerim/crm-vitrin
+    durum: aktif
+  ark-sso:
+    yol: ~/Projects/ark-sso
+    durum: aktif
+  Selvi:
+    yol: ~/Projects/Selvi
+    durum: aktif
+  atlas:
+    yol: ~/Projects/atlas
+    durum: beklemede
+  acmeSite:
+    yol: ~/Documents/Projelerim/acmeSite
+    repoId: null
+    durum: aktif

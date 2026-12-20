@@ -1,0 +1,24 @@
+/* Kabuk şeritleri (yapılandırma onayı, uyarı, host sürümü): tek satır = ikon + metin + eylem; ayrıntı açılırda. */
+.kserit { margin: 0; padding: 6px 20px; border-bottom: 1px solid var(--t-uyari-cizgi); background: var(--t-uyari-zemin); color: var(--t-uyari-metin); font-size: 13px; }
+.kserit[data-ton="hata"] { border-bottom-color: var(--t-hata-cizgi); background: var(--t-hata-zemin); color: var(--t-hata-metin); }
+.kserit-satir { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: var(--kontrol-y); }
+.kserit-satir > .t-ikon { flex: none; }
+.kserit h3 { margin: 0; font-size: 13px; font-weight: 600; color: inherit; }
+.kserit-metin { overflow-wrap: anywhere; }
+.kserit-eylem { display: flex; gap: 8px; align-items: center; margin-left: auto; flex-wrap: wrap; }
+.kserit-ayrinti { margin-top: 4px; }
+.kserit-ayrinti > summary { cursor: pointer; font-size: 12px; padding: 2px 0; }
+.kserit-ayrinti > summary:focus-visible { outline: 2px solid var(--t-odak); outline-offset: 2px; }
+.kserit-ayrinti ul { margin: 6px 0 4px; padding-left: 18px; font-size: 12px; color: var(--t-metin); }
+.kserit-ayrinti li { margin: 2px 0; overflow-wrap: anywhere; }
+.kserit .ipucu { color: inherit; opacity: .85; }
+.kserit .hata { margin: 2px 0; }
+.kserit[data-ton="iyi"] { border-bottom-color: var(--t-iyi-cizgi); background: var(--t-iyi-zemin); color: var(--t-iyi-metin); }
+/* Kaynak şeridi ve Bağlantılar'daki "Kaynak durumu" ayrıntısı. */
+.kaynak-olcum { margin: 6px 0 4px; display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; font-size: 12px; }
+.kaynak-olcum > div { display: contents; }
+.kaynak-olcum dt { opacity: .85; }
+.kaynak-olcum dd { margin: 0; font-variant-numeric: tabular-nums; }
+.kaynak-gunluk-baslik { margin: 6px 0 2px; font-size: 12px; font-weight: 600; }
+.kaynak-gunluk { margin: 0 0 4px; padding-left: 18px; font-size: 12px; max-height: 160px; overflow-y: auto; }
+.kaynak-gunluk time { font-variant-numeric: tabular-nums; opacity: .85; }

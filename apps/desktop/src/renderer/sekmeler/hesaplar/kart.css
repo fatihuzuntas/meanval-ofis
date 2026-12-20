@@ -1,0 +1,14 @@
+/* Hesap kartı: başlık satırı, etiket-değer bilgi ızgarası, tek satır eylem; sağlayıcı süzgeci segment görünümü. */
+.hesap-karti { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
+.hesap-baslik { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-width: 0; }
+.hesap-baslik h4.hesap-adi { margin: 0; font-size: 14px; min-width: 0; overflow-wrap: anywhere; }
+.hesap-baslik .hesap-ust { margin: 0; gap: 6px; }
+.hesap-bilgi { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2px 16px; font-size: 13px; }
+.hesap-bilgi > p, .hesap-bilgi > small { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.hesap-bilgi > small { grid-column: 1 / -1; }
+.hesap-karti .kota-paneli { margin-block: 0; }
+.hesap-eylem { margin: 0; padding-block-start: 8px; border-block-start: 1px solid var(--t-cizgi); gap: 6px; }
+
+div.saglayici-secici { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 2px; border: 1px solid var(--t-cizgi); border-radius: 8px; background: var(--t-yuzey-2); }
+div.saglayici-secici button { border-color: transparent; background: transparent; border-radius: 6px; }
+div.saglayici-secici button[aria-pressed="true"] { background: var(--t-marka-zemin); border-color: var(--t-marka); }

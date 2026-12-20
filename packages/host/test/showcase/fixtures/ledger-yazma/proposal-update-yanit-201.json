@@ -1,0 +1,23 @@
+{
+  "replay": false,
+  "mutation_key": "teklif:guncelle:0001",
+  "receipt_id": "99999999-9999-4999-8999-999999999999",
+  "created_at": "2026-11-26T09:00:01.000Z",
+  "result": {
+    "customer": {
+      "id": "11111111-1111-4111-8111-111111111111",
+      "revision": 4,
+      "activated": true
+    },
+    "proposal": {
+      "id": "66666666-6666-4666-8666-666666666666",
+      "revision": 2,
+      "status": "kabul",
+      "previous_status": "gonderildi",
+      "total_minor": 6500000,
+      "currency": "TRY",
+      "valid_until": "2026-12-31"
+    }
+  },
+  "request_id": "77777777-7777-4777-8777-777777777777"
+}

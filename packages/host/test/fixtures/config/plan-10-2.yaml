@@ -1,0 +1,98 @@
+# Plan §10.2 ofis.yaml örneği (surum 4 ve §5.1/§5.4/§6.3 alanlarıyla hizalı)
+surum: 4
+ofis: { ad: "Meanval Ofis", takmaAd: "Stüdyo Ofis", saatDilimi: Europe/Istanbul }
+sinirlar: { genel: 3, claude: 1, codex: 1, agy: 1 }
+kota:
+  claude: { tasarrufEsigi: 0.75, ofisDur: 0.9, gunlukTavanUsd: 20 }
+  gorevTavani:
+    haiku: { maxTurns: 40, maxBudgetUsd: 1 }
+    sonnet: { maxTurns: 60, maxBudgetUsd: 3 }
+kalkan:
+  varsayilan: acik
+  ekKomutlar: ["regex:(npm|pnpm) (run )?deploy.*"]
+  cikar: []
+  disMcp: [coolify, coolify-atlas, coolify-selvi, coolify-arksso, supabase]
+yasamDongusu:
+  salonaOner: { etkinlikYokGun: 21 }
+  arsiveOner: { etkinlikYokGun: 90 }
+  cagirOner:  { pencereGun: 3 }
+  geciciVarsayilanGun: 14
+  ertelemeGun: 14
+hesaplar:
+  - { id: claude-ana, saglayici: claude, home: varsayilan }
+  - { id: codex-ana,  saglayici: codex,  home: varsayilan }
+  - { id: agy-ana,    saglayici: agy,    home: varsayilan }
+kurumlar:
+  meanval:      { ad: "Meanval",      takmaAd: "Kurum A", renk: "#2F80ED" }
+  ark:          { ad: "ARK",          takmaAd: "Kurum B", renk: "#27AE60" }
+  selvi:      { ad: "Selvi",      takmaAd: "Kurum C", renk: "#F2994A" }
+  atlas: { ad: "Atlas", takmaAd: "Kurum D", renk: "#9B51E0" }
+  kisisel:      { ad: "Kişisel",      takmaAd: "Özel",    renk: "#56CCF2" }
+odalar:
+  - { id: beyin,       ad: "Beyin Takımı" }
+  - { id: platformlar, ad: "Platformlar", renk: "#2F80ED" }
+  - { id: studyo,      kurum: meanval, ad: "Stüdyo", renk: "#F2994A" }
+projeler:
+  acmeSite:
+    kurum: meanval
+    yol: ~/Documents/Projelerim/acmeSite
+    ad: "Acme Site"
+    takmaAd: "Müşteri 3"
+    hassas: false
+    durum: aktif
+    oda: studyo
+    port: 4130
+    sorumlu: { saglayici: agy, model: gemini-3.8-flash-high, hesap: agy-ana, ayarlar: yalin }
+    canli:
+      url: "https://acmesite.example.com"
+      demo: "https://demo.acmesite.example.com"
+      coolify: { panel: main, uuid: "app-uuid-123" }
+    calistir:
+      - id: db
+        ad: "Docker DB"
+        komut: "docker compose up"
+        hazir: { log: "ready to accept connections", zamanAsimiSn: 60 }
+      - id: dev
+        ad: "Geliştirme"
+        komut: "pnpm dev"
+        port: { tercih: 4130, env: PORT, arg: "--port" }
+        hazir: { http: "/", zamanAsimiSn: 90 }
+        onkosul: [db]
+        ac: "/admin"
+        kaynak: elle
+  ark-sso:
+    yol: ~/Projects/ark-sso
+    kurum: ark
+    takmaAd: "Platform 1"
+    hassas: true
+    durum: aktif
+    oda: platformlar
+    port: 4100
+    sorumlu: { saglayici: claude, model: sonnet, hesap: claude-ana }
+calisanlar:
+  - id: planlayici
+    oda: beyin
+    rol: "Planlayıcı"
+    aciklama: "Keşif ve uygulanabilir plan"
+    tur: rol
+    projeler: tum-aktif
+    saglayici: claude
+    model: { normal: fable, tasarruf: sonnet }
+    hesap: claude-ana
+    erisim: tam
+    ayarlar: yalin
+    kalkan: acik
+    kapaliMcp: []
+    zamanAsimiDk: 30
+  - id: operasyon-nobetcisi
+    oda: beyin
+    rol: "Operasyon Nöbetçisi"
+    tur: rol
+    saglayici: codex
+    hesap: codex-ana
+    erisim: salt-okunur
+ortamlar:
+  coolify:
+    - { id: main, kurum: meanval, url: "https://coolify.example.com", sir: ofis.coolify.main.ro }
+rutinler:
+  - { id: sabah-sagligi, her: gun, saat: "09:00", calisan: operasyon-nobetcisi, etkin: false, telafi: sor }

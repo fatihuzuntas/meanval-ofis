@@ -1,0 +1,67 @@
+/* Görev kartı canlı akışı: terminal görünümü, kendi içinde kayan kap, alt ajan girintisi. */
+.gorev-akisi { position: relative; display: grid; gap: 4px; margin: 6px 0; min-width: 0; }
+.gorev-akisi-kayit { margin: 6px 0; }
+.akis-ust { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* Yalnız kap kayar; kaydırma sayfaya zincirlenmez. Yukarı kaydırılmışken pencere başı donar (GorevAkisi).
+   position: relative → mutlak .akis-sr kabın içinde kırpılır, dış kaydırma alanını uzatmaz. */
+.akis-log {
+  position: relative; max-height: 22rem; overflow-y: auto; overscroll-behavior: contain;
+  padding: 6px 8px; border: 1px solid var(--t-cizgi); border-radius: 6px;
+  background: var(--t-yuzey-2); color: var(--t-metin);
+  font: 12px/1.5 ui-monospace, Menlo, monospace;
+}
+.akis-liste { list-style: none; margin: 0; padding: 0; }
+
+.akis-satir { min-width: 0; padding-block: 1px; overflow-wrap: anywhere; }
+.akis-satir + .akis-satir { margin-top: 2px; }
+.akis-bas, .akis-alt { display: flex; gap: 6px; align-items: baseline; min-width: 0; }
+.akis-alt { padding-inline-start: 0.25rem; color: var(--t-soluk); }
+.akis-im { flex: none; width: 1.2em; text-align: center; }
+.akis-govde, .akis-alt-icerik { flex: 1; min-width: 0; }
+.akis-duz { white-space: pre-wrap; }
+.akis-soluk { color: var(--t-soluk); }
+.akis-gizli { color: var(--t-soluk); font-style: italic; }
+.akis-arac-ad { font-weight: 600; }
+.akis-rozet { margin-inline-start: 6px; font-family: inherit; font-size: 11px; }
+.akis-devam { margin-inline-start: 6px; vertical-align: baseline; }
+.akis-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Alt ajan / iş akışı girintisi: derinlik × 1.25rem ve sol çizgi (art arda satırlarda kesintisiz). */
+.akis-d1, .akis-d2, .akis-d3, .akis-d4 { border-inline-start: 2px solid var(--t-cizgi); padding-inline-start: 0.5rem; }
+.akis-d1 { margin-inline-start: 1.25rem; }
+.akis-d2 { margin-inline-start: 2.5rem; }
+.akis-d3 { margin-inline-start: 3.75rem; }
+.akis-d4 { margin-inline-start: 5rem; }
+
+/* Düşünce soluk ve italik. */
+.akis-dusunce { color: var(--t-soluk); font-style: italic; }
+
+/* Araç durumu: renk + metin (renk tek başına anlam taşımaz). */
+.akis-durum-suruyor > .akis-bas > .akis-im, .akis-durum-suruyor .akis-durum { color: var(--t-surec-metin); }
+.akis-durum-tamam > .akis-bas > .akis-im, .akis-durum-tamam .akis-durum { color: var(--t-iyi-metin); }
+.akis-durum-basarisiz > .akis-bas > .akis-im, .akis-durum-basarisiz .akis-durum { color: var(--t-hata-metin); }
+.akis-durum-reddedildi > .akis-bas > .akis-im, .akis-durum-reddedildi .akis-durum { color: var(--t-uyari-metin); }
+@media (prefers-reduced-motion: no-preference) {
+  .akis-durum-suruyor > .akis-bas > .akis-im { animation: akis-nabiz 1.2s ease-in-out infinite; }
+}
+@keyframes akis-nabiz { 50% { opacity: .35; } }
+
+/* Onay, not ve koşu satırları. */
+.akis-onay > .akis-bas > .akis-im, .akis-onay-bekliyor .akis-durum { color: var(--t-uyari-metin); }
+.akis-onay-izin .akis-durum { color: var(--t-iyi-metin); }
+.akis-onay-ret .akis-durum { color: var(--t-hata-metin); }
+.akis-soru-tek > .akis-bas > .akis-im { color: var(--t-surec-metin); font-weight: 600; }
+.akis-not { color: var(--t-soluk); }
+.akis-not-uyari { color: var(--t-uyari-metin); }
+.akis-not-hata, .akis-kosu-hata { color: var(--t-hata-metin); }
+.akis-kosu { color: var(--t-soluk); }
+.akis-kosu-kesildi { color: var(--t-uyari-metin); }
+.akis-madde.bitti { color: var(--t-soluk); text-decoration: line-through; }
+.akis-madde.suruyor { color: var(--t-metin); font-weight: 600; }
+
+/* Kullanıcı yukarı kaydırdıysa: kabın sağ altında "En sona git". */
+.akis-sona {
+  position: absolute; inset-inline-end: 12px; inset-block-end: 8px;
+  background: var(--t-yuzey); border-color: var(--t-cizgi-guclu); box-shadow: 0 1px 4px color-mix(in srgb, var(--t-metin) 20%, transparent);
+}

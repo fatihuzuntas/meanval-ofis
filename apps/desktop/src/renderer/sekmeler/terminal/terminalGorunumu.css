@@ -1,0 +1,46 @@
+/* Terminal görünümü: tam genişlik, grup şeridi (Chrome sekme grupları gibi), "+" menüsü. Renkler jetonlardan.
+   Düzen kuralları terminal.css'teki Büyüt'ün aynısı: main boyut kabı, sahnede panel tam genişlik, araç çubuğu gizli. */
+main:has(> #panel-terminal:not([hidden]) > .trm-gorunum) { container: trm-gor / size; }
+main > #panel-terminal:has(> .trm-gorunum) { max-width: none; }
+.trm-gorunum { display: flex; flex-direction: column; gap: 8px; height: 100cqh; min-height: 300px; }
+html.sahne-acik .uygulama:has(> main > #panel-terminal:not([hidden]) > .trm-gorunum) > :is(main, .composer, .seritli, .kserit) {
+  width: 100%; margin-left: 0;
+}
+html.sahne-acik:has(.uygulama > main > #panel-terminal:not([hidden]) > .trm-gorunum) .sahne-araclari:not(.sinema-arac) { display: none; }
+.trm-gorunum-govde { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+.trm-gorunum-govde[hidden] { display: none; }
+.trm-gorunum > .trm-bos { flex: 1 1 auto; margin: 0; }
+.trm-gorunum > .hata { margin: 0; }
+
+/* Grup şeridi: gruplar yatay kayar, "+" sağda sabit kalır (açılır panel taşmaya takılmasın). */
+.trm-grup-seridi { display: flex; align-items: center; gap: 8px; flex: none; min-width: 0; }
+.trm-gruplar { display: flex; align-items: center; gap: 6px; flex: 1 1 auto; min-width: 0; margin: 0; padding: 2px 0; list-style: none; overflow-x: auto; scrollbar-width: thin; }
+.trm-grup { display: flex; align-items: flex-end; gap: 6px; flex: none; }
+.trm-grup-cip { display: inline-flex; align-items: center; gap: 6px; max-width: 220px; white-space: nowrap; border-radius: 999px; }
+.trm-grup-cip[aria-expanded='true'] { background: var(--t-marka-zemin); border-color: var(--t-marka); color: var(--t-marka-metin); }
+.trm-grup-ad { overflow: hidden; text-overflow: ellipsis; }
+.trm-grup-sayi { flex: none; min-width: 18px; padding: 0 5px; border-radius: 999px; font-size: 11px; text-align: center; background: var(--t-yuzey-2); color: var(--t-soluk); }
+.trm-grup .trm-sekmeler { overflow: visible; }
+.trm-sekme-ogesi[data-tur='kabuk'] .trm-sekme-ad { font-family: "SF Mono", Menlo, Monaco, monospace; font-size: 12px; }
+
+/* "+" menüsü: popover, düğmeye bağlı konumlanır; sığmazsa yön çevirir. */
+.trm-yeni { flex: none; }
+.trm-yeni-dugme { anchor-name: --trm-yeni; min-width: 32px; padding: 0 10px; font-size: 16px; line-height: 1; }
+/* Ayrı pencere düğmesi: "+" ile aynı boyda, yalnız simge (ad aria-label/title'da). */
+.trm-ayir { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; padding: 0 8px; }
+.trm-ayir > svg { flex: none; pointer-events: none; }
+.trm-yeni-panel {
+  position: fixed; position-anchor: --trm-yeni; position-area: block-end span-inline-start;
+  position-try-fallbacks: flip-block, flip-inline; inset: auto; margin: 4px 0;
+  min-width: min(260px, calc(100vw - 24px)); max-width: calc(100vw - 24px);
+  padding: 12px; border: 1px solid var(--t-cizgi-guclu); border-radius: 8px; background: var(--t-yuzey-2); color: var(--t-metin);
+}
+.trm-yeni-panel:popover-open { display: flex; flex-direction: column; gap: 10px; }
+.trm-yeni-alan { display: flex; flex-direction: column; gap: 4px; margin: 0; }
+.trm-yeni-alan select, .trm-yeni-alan input { width: 100%; }
+.trm-yeni-eylemler { display: flex; flex-wrap: wrap; gap: 8px; }
+.trm-yeni-eylemler > button { flex: 1 1 auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .trm-yeni-panel { opacity: 0; transition: opacity .12s, display .12s, overlay .12s; transition-behavior: allow-discrete; }
+  .trm-yeni-panel:popover-open { opacity: 1; @starting-style { opacity: 0; } }
+}

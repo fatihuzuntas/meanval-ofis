@@ -1,0 +1,133 @@
+# Meanval Ofis ana yapılandırma dosyası (v4)
+surum: 4
+ofis:
+  ad: "Meanval Ofis" # ana tabela adı
+  takmaAd: "Stüdyo Ofis"
+  saatDilimi: Europe/Istanbul
+
+# Kurumlar sırası = 3B kanat sırası
+kurumlar:
+  meanval:
+    ad: "Meanval"
+    takmaAd: "Kurum A"
+    renk: "#2F80ED"
+  ark:
+    ad: "ARK"
+    takmaAd: "Kurum B"
+    renk: "#27AE60"
+  selvi:
+    ad: "Selvi"
+    takmaAd: "Kurum C"
+    renk: "#F2994A"
+  kisisel:
+    ad: "Kişisel"
+    takmaAd: "Özel"
+    renk: "#56CCF2"
+
+hesaplar:
+  - id: claude-ana
+    saglayici: claude
+    home: varsayilan
+  - id: agy-ana
+    saglayici: agy
+    home: varsayilan
+
+odalar:
+  - id: beyin
+    ad: "Beyin Takımı"
+  - id: studyo
+    kurum: meanval
+    ad: "Stüdyo"
+    renk: "#F2994A"
+  - id: ark-ofis
+    kurum: ark
+    ad: "ARK"
+    renk: "#27AE60"
+
+# Proje kayıtları (yorumlar yazım sonrası korunmalıdır)
+projeler:
+  crm-vitrin:
+    kurum: meanval
+    yol: ~/Documents/Projelerim/crm-vitrin
+    durum: aktif # ana CRM projesi
+    oda: studyo
+    port: 4100
+    sorumlu:
+      saglayici: claude
+      model: sonnet
+      hesap: claude-ana
+  ark-sso:
+    kurum: ark
+    yol: ~/Projects/ark-sso
+    hassas: true
+    durum: aktif # satır içi durum yorumu
+    oda: ark-ofis
+    port: 4110
+    sorumlu:
+      saglayici: agy
+      model: gemini-3.8-flash-high
+      hesap: agy-ana
+
+ortamlar:
+  coolify:
+    - id: main
+      kurum: meanval
+      url: "https://coolify.example.com"
+      sir: ofis.coolify.main.ro
+
+crm:
+  kaynak: crm-vitrin
+  tasiyici: admin-api
+  sir: ofis.showcase.service
+  yazmaVarsayilani: taslak
+
+kalkan:
+  varsayilan: acik
+  ekKomutlar:
+    - "regex:pnpm deploy.*"
+  cikar: []
+  disMcp:
+    - coolify
+
+vade:
+  pencereGun: [30, 7, 0]
+
+telegram:
+  etkin: false
+  sir: ofis.telegram.bot
+  sohbetSir: ofis.telegram.sohbet
+  gelenKomutlar: false
+  dugmeYaniti: false
+  olaylar:
+    - gunluk_ozet
+    - payment_due
+
+kisisel:
+  ilac:
+    etkin: false
+    telegram: yalnizHatirlatma
+    macBildirimdeAd: false
+  takvim:
+    etkin: false
+    telegramVarsayilan: saat
+  finans:
+    etkin: false
+  notlar:
+    etkin: false
+    telegram: sayi
+  ilan:
+    etkin: false
+
+# Eski host'un (projeli rol çalışanına bağlı rutin kuralından önce) onayladığı bölüm.
+calisanlar:
+  - id: planlayici
+    oda: beyin
+    rol: "Planlayıcı"
+    saglayici: claude
+    hesap: claude-ana
+    projeler: [ark-sso]
+
+rutinler:
+  - { id: haftalik-plan, her: hafta, saat: "09:00", calisan: planlayici, etkin: false }
+  - { id: gunluk-plan, her: gun, saat: "08:30", calisan: planlayici, etkin: true }
+  - { id: sso-bakim, her: gun, saat: "10:00", calisan: ark-sso, etkin: true }

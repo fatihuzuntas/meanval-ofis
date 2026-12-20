@@ -1,0 +1,15 @@
+{
+  "_meta": {
+    "command": "gh auth status (Token satiri redakte)",
+    "note": "gh auth token hicbir zaman calistirilmaz."
+  },
+  "ghVersion": "gh version 2.74.2 (2025-06-17)",
+  "account": "<HESAP_ID>",
+  "scopes": [
+    "gist",
+    "read:org",
+    "repo",
+    "workflow"
+  ],
+  "statusSample": "github.com\n  ✓ Logged in to github.com account <HESAP_ID> (keyring)\n  - Active account: true\n  - Git operations protocol: https\n  - Token: <REDAKTE>\n  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'"
+}

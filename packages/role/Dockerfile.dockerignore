@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+.git
+spikes
+fixtures
+docs
+**/coverage
+**/.vite
+**/*.log
+**/.env
+**/.env.*
+**/veri

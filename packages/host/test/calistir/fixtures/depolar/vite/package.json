@@ -1,0 +1,7 @@
+{
+  "name": "kukla-vite",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "node sunucu.mjs", "build": "node -e \"0\"", "preview": "node sunucu.mjs" },
+  "devDependencies": { "vite": "7.0.0" }
+}

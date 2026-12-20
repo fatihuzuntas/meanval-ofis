@@ -1,0 +1,20 @@
+{
+  "mutation_key": "teklif:taksit:0001",
+  "expected_revision": 2,
+  "currency": "TRY",
+  "total_minor": 6000000,
+  "installments": [
+    {
+      "key": "pesinat",
+      "amount_minor": 3000000,
+      "due_date": "2026-02-01",
+      "description": null
+    },
+    {
+      "key": "teslim",
+      "amount_minor": 3000000,
+      "due_date": "2026-12-01",
+      "description": "Web sitesi — teslim"
+    }
+  ]
+}

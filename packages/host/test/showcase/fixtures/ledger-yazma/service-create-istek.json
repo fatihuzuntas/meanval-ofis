@@ -1,0 +1,23 @@
+{
+  "mutation_key": "ornek:service:0001",
+  "customer_id": "11111111-1111-4111-8111-111111111111",
+  "customer_expected_revision": 3,
+  "service": {
+    "type": "alan_adi",
+    "label": "ornek.test",
+    "provider": null,
+    "identifier": "ornek.test",
+    "period_start": "2026-03-01",
+    "period_end": "2027-03-01",
+    "period_years": 1,
+    "amount_minor": null,
+    "currency": "TRY",
+    "account_owner": "musteri",
+    "payer": "musteri",
+    "charge_mode": "yok",
+    "is_active": true,
+    "expiry_source": "rdap",
+    "expiry_verified_at": "2026-11-25T09:00:00.000Z",
+    "notes": null
+  }
+}

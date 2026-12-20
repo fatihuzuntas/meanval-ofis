@@ -1,0 +1,62 @@
+# Paketleme (plan §3.4, S6): ad-hoc imzalı .app, yalnız apps/desktop/release altında.
+# Noter onayı, dmg, otomatik güncelleme YOK. /Applications'a kurulum: tools/uygulama-guncelle.sh (docs/kurulum.md §4.1).
+appId: com.meanval.ofis
+# Paket adı boşluksuz (MeanvalOfis.app); Dock/menüde görünen ad CFBundleDisplayName.
+productName: MeanvalOfis
+directories:
+  output: release
+# Önceden indirilmiş Electron kullanılır; paketleme sırasında indirme yok.
+electronDist: node_modules/electron/dist
+npmRebuild: false
+asar: true
+afterPack: ./scripts/paketMac.mjs
+# `paket` önce tsc'yi yeniden koşar: build:preload (vite, emptyOutDir) dist/preload'daki tsc çıktısını siliyor.
+files:
+  - package.json
+  - dist/main/**/*.js
+  - dist/ortak/**/*.js
+  # index.cjs (vite) + main'in içe aktardığı tsc çıktıları (ör. dogrulama.js).
+  - dist/preload/*.{cjs,js}
+  - dist/renderer/**/*
+# Host tek dosya + Claude Agent SDK ve gömülü ikilisi: sistem Node'u asar okuyamaz, asar DIŞINDA.
+extraResources:
+  - from: ../../packages/host/dist/paket
+    to: host
+    filter:
+      - "host.mjs"
+      - "host.mjs.map"
+      # Yönetici istemcisi: host açılışta ~/.local/bin/ofis-yonetici sarıcısını buna bağlar (baslat/yonetici.ts).
+      - "ofis-yonetici.mjs"
+  # electron-builder alt dizindeki node_modules'i süzgeçle kopyalamıyor; kökü ayrıca verilir.
+  - from: ../../packages/host/dist/paket/node_modules
+    to: host/node_modules
+    filter:
+      - "**/*"
+  # Coolify MCP: koşu başına ayrı süreç (host Node'uyla), paket + çalışma zamanı bağımlılıkları asar DIŞINDA.
+  - from: ../../packages/host/dist/paket/coolify-mcp/node_modules
+    to: host/coolify-mcp/node_modules
+    filter:
+      - "**/*"
+mac:
+  target:
+    - target: dir
+      arch: arm64
+  category: public.app-category.productivity
+  # Uygulama simgesi: build/meanval-sembol.png'den scripts/simgeUret.mjs (sips + iconutil) üretir.
+  icon: build/icon.icns
+  # "-" = ad-hoc imza (codesign -s -). Sertleştirilmiş çalışma zamanı yalnız gerçek kimlikle anlamlı.
+  identity: "-"
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  # Gömülü claude ikilisi kendi (Anthropic) imzasını korur; yeniden imzalanmaz, kaynak olarak mühürlenir.
+  signIgnore:
+    - "Resources/host/node_modules/@anthropic-ai/claude-agent-sdk-darwin-arm64/claude$"
+    # Kök Resources altındaki ikili imzalanır; bu yol ona sembolik bağdır.
+    - "Resources/host/ofis-mac$"
+  extendInfo:
+    CFBundleDisplayName: Meanval Ofis
+    LSMinimumSystemVersion: "13.0"
+    NSCalendarsFullAccessUsageDescription: "Meanval Ofis, takvim kayıtlarını bu Mac’te okur ve özetler."
+    NSCalendarsUsageDescription: "Meanval Ofis, takvim kayıtlarını bu Mac’te okur ve özetler."
+    NSRemindersFullAccessUsageDescription: "Meanval Ofis, tamamlanmamış anımsatıcıları bu Mac’te okur ve özetler."
+    NSRemindersUsageDescription: "Meanval Ofis, tamamlanmamış anımsatıcıları bu Mac’te okur ve özetler."

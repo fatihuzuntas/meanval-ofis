@@ -1,0 +1,27 @@
+{
+  "replay": false,
+  "mutation_key": "ornek:bakim:0001",
+  "receipt_id": "99999999-9999-4999-8999-999999999999",
+  "created_at": "2026-11-25T09:00:01.000Z",
+  "result": {
+    "service": {
+      "id": "44444444-4444-4444-8444-444444444444",
+      "revision": 3,
+      "period_start": "2027-01-05",
+      "period_end": "2028-01-05",
+      "amount_minor": 1500050
+    },
+    "payment": {
+      "id": "66666666-6666-4666-8666-666666666666",
+      "revision": 1,
+      "amount_minor": 1500050,
+      "currency": "TRY",
+      "due_date": "2027-01-05",
+      "period_start": "2027-01-05",
+      "period_end": "2028-01-05"
+    },
+    "period_index": 3,
+    "advanced": true
+  },
+  "request_id": "77777777-7777-4777-8777-777777777777"
+}

@@ -1,0 +1,5 @@
+.netlestirme-sutunlar { display: grid; grid-template-columns: minmax(12rem, 1fr) minmax(16rem, 2fr) minmax(15rem, 1fr); gap: 1rem; }
+.netlestirme-sutunlar section { min-width: 0; }
+.netlestirme-sutunlar label { display: block; margin-block: .4rem; }
+.netlestirme-sutunlar ul { padding-inline-start: 1.25rem; overflow-wrap: anywhere; }
+@media (max-width: 900px) { .netlestirme-sutunlar { grid-template-columns: 1fr; } }

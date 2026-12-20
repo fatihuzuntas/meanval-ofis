@@ -1,0 +1,4 @@
+/* Rutin kartı: başlıkta ad + durum, zamanlama soluk tek satır, "Kapalı" açıklaması küçük ipucu. */
+.rutin-baslik { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font-size: 15px; text-transform: none; color: var(--t-metin); overflow-wrap: anywhere; }
+.rutin-zaman { margin: 0 0 4px; font-size: 13px; color: var(--t-soluk); }
+.rutin-neden { margin-block: 4px; padding-inline-start: 8px; border-inline-start: 2px solid var(--t-cizgi); font-size: 12px; }

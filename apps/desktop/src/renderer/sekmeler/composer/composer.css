@@ -1,0 +1,34 @@
+/* Composer: kompakt alt çubuk (odakta değilken ~52px). Düzen kabuğu stil.css'te; burada iç yapı (jetonlarla). */
+.composer { container-type: inline-size; display: flex; flex-direction: column; gap: 6px; padding: 8px 20px; background: var(--t-yuzey); }
+.cmp-ust:empty { display: none; }
+.cmp-ust { display: flex; flex-direction: column; gap: 4px; }
+.cmp-ust > p { margin: 0; font-size: 12px; }
+.cmp-cubuk, .cmp-alt { display: flex; align-items: flex-end; gap: 8px; min-width: 0; }
+.cmp-alt { align-items: center; flex-wrap: wrap; }
+.cmp-kime { display: inline-flex; align-items: center; gap: 6px; margin: 0; flex: 0 1 auto; min-width: 0; max-width: 240px; min-height: 36px; }
+.cmp-kime select { max-width: 100%; min-width: 0; height: 36px; }
+.cmp-etiket { font-size: 11px; color: var(--t-soluk); text-transform: uppercase; letter-spacing: .04em; }
+.cmp-alt label { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.cmp-alt select, .cmp-alt input { max-width: 220px; }
+.cmp-metin {
+  flex: 1 1 auto; min-width: 0; width: auto; resize: none; field-sizing: content;
+  min-height: 36px; max-height: 8lh; padding: 8px 10px; line-height: 1.4; box-sizing: border-box;
+}
+.cmp-cubuk .ek-ekle {
+  flex: none; width: 36px; height: 36px; padding: 0; display: inline-flex; align-items: center; justify-content: center;
+  background: transparent; border: 1px solid transparent; color: var(--t-soluk);
+}
+.cmp-cubuk .ek-ekle:hover { background: var(--t-yuzey-2); color: var(--t-metin); }
+.cmp-gonder {
+  flex: none; height: 36px; padding: 0 16px; font-weight: 600;
+  background: var(--t-marka-dolu); border-color: var(--t-marka-dolu); color: var(--t-marka-dolu-metin);
+}
+.cmp-gonder:hover:not(:disabled) { background: var(--t-marka-dolu-hover); border-color: var(--t-marka-dolu-hover); }
+.cmp-gonder:disabled { background: var(--t-yuzey-2); border-color: var(--t-cizgi); color: var(--t-soluk); }
+.cmp-gonder:focus-visible { outline: 2px solid var(--t-odak); outline-offset: 2px; }
+/* 760: terminal açıkken composer ~700px; KİME + üç düğmeyle metin alanı 72px'e düşüyordu (28 Kas ölçümü). */
+@container (max-width: 760px) {
+  .cmp-cubuk { flex-wrap: wrap; }
+  .cmp-kime { flex: 1 0 100%; max-width: none; }
+  .cmp-metin { flex: 1 1 0; min-width: 160px; }
+}

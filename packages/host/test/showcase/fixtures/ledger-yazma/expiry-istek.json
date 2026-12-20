@@ -1,0 +1,7 @@
+{
+  "mutation_key": "ornek:expiry:0001",
+  "expected_revision": 2,
+  "period_end": "2028-03-01",
+  "expiry_source": "rdap",
+  "verified_at": "2026-11-25T09:00:00.000Z"
+}

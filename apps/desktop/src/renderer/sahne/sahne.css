@@ -1,0 +1,119 @@
+/* 3B sahne katmanı (plan §12.5, §13). <link> ile yüklenir; satır içi stil yok (CSP). */
+.sahne-katmani { position: fixed; inset: 0; z-index: 0; background: var(--t-zemin); }
+.sahne-tuval { position: absolute !important; inset: 0; }
+.sahne-tuval canvas { display: block; outline: none; }
+
+/* Sahne açıkken panel sağ sütuna çekilir; boş alan tıklamaları sahneye geçer. */
+html.sahne-acik body { background: var(--t-zemin); overflow: hidden; }
+html.sahne-acik .uygulama { position: relative; z-index: 1; height: 100vh; min-height: 0; pointer-events: none; }
+html.sahne-acik .uygulama > * { pointer-events: auto; }
+html.sahne-acik .uygulama > .ust-bar,
+html.sahne-acik .uygulama > .sekme-cubugu { background: color-mix(in srgb, var(--t-zemin) 90%, transparent); backdrop-filter: blur(6px); }
+html.sahne-acik .uygulama > main {
+  margin-left: auto; width: min(760px, 46vw); flex: 1 1 auto; min-height: 0; overflow-y: auto;
+  background: color-mix(in srgb, var(--t-zemin) 94%, transparent); border-left: 1px solid var(--t-cizgi);
+}
+/* Composer sabit alt çubuk: main ile aynı sütunda, sahne katmanını ve araç çubuğunu ezmez. */
+html.sahne-acik .uygulama > .composer {
+  margin-left: auto; width: min(760px, 46vw); box-sizing: border-box; flex-shrink: 0;
+  border-left: 1px solid var(--t-cizgi);
+}
+html.sahne-acik .uygulama > main .is-kabul { grid-template-columns: 1fr; }
+/* Şeritler ve yapılandırma onay kartı panel sütununda: sol üstteki sahne araç çubuğu üstlerine binmez. */
+html.sahne-acik .uygulama > .seritli,
+html.sahne-acik .uygulama > .kserit { margin-left: auto; width: min(760px, 46vw); flex-shrink: 0; }
+html.sahne-acik .uygulama > .kserit { max-height: 40vh; overflow-y: auto; border-left: 1px solid var(--t-cizgi); }
+
+.sahne-etiketler { position: absolute; inset: 0; pointer-events: none; overflow: hidden; contain: strict; }
+.sahne-hap {
+  position: absolute; left: 0; top: 0; will-change: transform; max-width: 260px;
+  background: color-mix(in srgb, var(--t-yuzey) 84%, transparent); color: var(--t-metin); border: 1px solid var(--t-cizgi);
+  border-radius: 10px; padding: 2px 8px 3px; font-size: 11px; line-height: 1.35; white-space: nowrap;
+}
+.sahne-hap.soluk { opacity: 0.6; }
+.sahne-hap-ust { display: flex; align-items: center; gap: 5px; }
+.sahne-hap-alt { font-size: 10px; color: var(--t-soluk); overflow: hidden; text-overflow: ellipsis; }
+.sahne-nokta { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.sahne-rozet { font-size: 10px; padding: 0 5px; border: 1px solid var(--t-cizgi-guclu); border-radius: 4px; color: var(--t-soluk); }
+.sahne-hap[data-tur="kanat"], .sahne-hap[data-tur="bolge"] { font-size: 12px; font-weight: 600; padding: 3px 10px; }
+.sahne-hap[data-tur="oda"] { background: color-mix(in srgb, var(--t-yuzey) 70%, transparent); font-size: 10px; border-radius: 999px; padding: 1px 9px; }
+.sahne-hap[data-tur="uygulama"] { border-color: var(--t-iyi-cizgi); color: var(--t-iyi-metin); }
+.sahne-hap[data-tur="ipucu"] { border-color: var(--t-uyari-cizgi); color: var(--t-uyari-metin); }
+.sahne-hap[data-tur="toplu"] { font-weight: 600; border-color: var(--t-cizgi-guclu); }
+.sahne-hap[data-tur="artefakt"] { border-color: var(--t-surec-cizgi); color: var(--t-surec-metin); padding: 3px 8px 3px 3px; }
+/* Artefakt küçük resmi: çerçeveli kare, renk tonu çıktı kimliğinden (prosedürel; dosya okunmaz). */
+.sahne-onizleme {
+  width: 28px; height: 28px; flex: none; border-radius: 5px; border: 2px solid light-dark(#fff, #f4f1ea);
+  box-shadow: inset 0 -9px 0 rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Araçlar kabuğun alt kenarına göre (--kabuk-alt, SahneKatmani useKabukAltiniIzle); yedek değer eski sabit. */
+html { --sahne-ust: calc(var(--kabuk-alt, 104px) + 8px); }
+.sahne-araclari {
+  position: fixed; left: 12px; top: var(--sahne-ust); z-index: 2; display: flex; gap: 4px; flex-wrap: wrap; align-items: center;
+  max-width: calc(100vw - min(760px, 46vw) - 24px); padding: 5px 6px; border-radius: 10px;
+  background: color-mix(in srgb, var(--t-yuzey) 86%, transparent); border: 1px solid var(--t-cizgi);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); backdrop-filter: blur(6px);
+}
+.sahne-araclari button[aria-pressed="true"] { border-color: var(--t-marka); color: var(--t-marka-metin); }
+/* "Diğer" açılırı: seyrek düğmeler (Son koşu x8, Kısa etiket); popover üst katmanda, tetikleyicinin altında. */
+.sahne-diger {
+  margin: 0; inset: auto; left: 12px; top: calc(var(--sahne-ust) + 40px); padding: 6px; border-radius: 10px; flex-direction: column; gap: 4px;
+  background: color-mix(in srgb, var(--t-yuzey) 96%, transparent); border: 1px solid var(--t-cizgi); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+.sahne-diger:popover-open { display: flex; }
+.sahne-ozet {
+  display: inline-flex; align-items: center; gap: 6px; padding: 0 8px; font-size: 12px; color: var(--t-metin); white-space: nowrap;
+}
+.sahne-ozet .sahne-nokta { background: var(--t-durgun-dolu); }
+.sahne-ozet .sahne-nokta.canli { background: var(--t-iyi-dolu); box-shadow: 0 0 0 3px color-mix(in srgb, var(--t-iyi-dolu) 20%, transparent); }
+.sahne-uygulama { padding: 0 6px; border: 1px solid var(--t-iyi-cizgi); border-radius: 6px; color: var(--t-iyi-metin); font-size: 11px; }
+.sahne-ayrac { width: 1px; align-self: stretch; margin: 2px 2px; background: var(--t-cizgi); }
+
+/* Gündüz/akşam: arka plan (sahne ışığı three tarafında). */
+html.sahne-aksam .sahne-katmani, html.sahne-aksam.sahne-acik body { background: light-dark(#dfe3ee, #0e1222); }
+
+/* Sinema (plan §12.8, M12 kabul 2): chrome tamamen gizlenir; yalnız üstte çıkış düğmesi kalır (Esc de çıkarır). */
+html.sahne-sinema .uygulama { visibility: hidden; pointer-events: none; }
+html.sahne-sinema .uygulama > * { pointer-events: none; }
+html.sahne-sinema .sahne-etiketler { opacity: 0.85; }
+html.sahne-sinema .sahne-olcum { display: none; }
+.sahne-araclari.sinema-arac { top: 12px; left: 50%; transform: translateX(-50%); opacity: 0.45; transition: opacity 0.2s; }
+.sahne-araclari.sinema-arac:hover, .sahne-araclari.sinema-arac:focus-within { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  html.sahne-acik .uygulama { transition: transform 0.35s ease, opacity 0.35s ease; }
+  html.sahne-sinema .uygulama { transform: translateX(24px); opacity: 0; }
+}
+
+/* Tanıtım turu kartı. */
+.sahne-tur-karti {
+  position: fixed; left: 12px; top: calc(var(--sahne-ust) + 102px); z-index: 2; max-width: 360px; padding: 10px 14px; border-radius: 12px;
+  background: color-mix(in srgb, var(--t-yuzey) 92%, transparent); border: 1px solid var(--t-cizgi); color: var(--t-metin);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+}
+.sahne-tur-ust { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.sahne-tur-ust span { color: var(--t-soluk); font-variant-numeric: tabular-nums; }
+.sahne-tur-karti p { margin: 6px 0 4px; font-size: 12px; line-height: 1.45; color: var(--t-metin); }
+.sahne-tur-karti small { color: var(--t-durgun-dolu); font-size: 11px; }
+
+/* Bağlantısız boş durum (bulgu P2-10): tohum ofis yerine. */
+.sahne-bos {
+  position: absolute; left: 32px; top: 50%; transform: translateY(-50%); max-width: 340px; padding: 14px 16px;
+  border-radius: 12px; background: color-mix(in srgb, var(--t-yuzey) 92%, transparent); border: 1px solid var(--t-cizgi); color: var(--t-metin);
+}
+.sahne-bos p { margin: 6px 0 10px; font-size: 12px; line-height: 1.45; color: var(--t-metin); }
+
+/* Sürükle-bırak ipucu: imleci izler. */
+.sahne-surukle {
+  position: fixed; left: 0; top: 0; z-index: 4; pointer-events: none; padding: 3px 9px; border-radius: 8px; font-size: 12px;
+  background: color-mix(in srgb, var(--t-surec-zemin) 92%, transparent); color: var(--t-surec-metin); border: 1px solid var(--t-surec-cizgi); white-space: nowrap;
+}
+.sahne-surukle[data-hedef="yok"] { background: color-mix(in srgb, var(--t-hata-zemin) 90%, transparent); border-color: var(--t-hata-cizgi); color: var(--t-hata-metin); }
+.sahne-olcum {
+  position: absolute; left: 12px; top: calc(var(--sahne-ust) + 44px); z-index: 2; pointer-events: none; padding: 4px 8px; border-radius: 6px;
+  background: color-mix(in srgb, var(--t-zemin) 80%, transparent); color: var(--t-iyi-metin); font: 11px/1.4 ui-monospace, Menlo, monospace;
+}
+@media (prefers-reduced-motion: reduce) { .sahne-hap { will-change: auto; } }
+
+/* Sürükle-bırak vurgusu sahne zeminini ezer. */
+html.sahne-acik .uygulama > .composer.ek-surukle { background: var(--t-surec-zemin); }

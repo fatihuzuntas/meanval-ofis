@@ -1,0 +1,20 @@
+{
+  "replay": false,
+  "mutation_key": "ornek:odeme-sil:0001",
+  "receipt_id": "99999999-9999-4999-8999-999999999999",
+  "created_at": "2026-11-26T09:00:01.000Z",
+  "result": {
+    "payment": {
+      "id": "66666666-6666-4666-8666-666666666666",
+      "deleted": true,
+      "previous_status": "bekliyor",
+      "amount_minor": 1500050,
+      "currency": "TRY",
+      "due_date": "2027-01-05",
+      "kind": "hizmet",
+      "service_id": "44444444-4444-4444-8444-444444444444"
+    },
+    "reason": "Yanlışlıkla iki kez açılmış alacak"
+  },
+  "request_id": "77777777-7777-4777-8777-777777777777"
+}

@@ -1,0 +1,10 @@
+{
+  "mutation_key": "fatura:kesildi:0001",
+  "expected_revision": 1,
+  "type": "e_arsiv",
+  "invoice_no": "ARS-2026-001",
+  "invoice_date": "2026-11-21",
+  "ettn": "00000000-0000-4000-8000-00000000006a",
+  "vat_rate_bp": 2000,
+  "vat_amount_minor": 250008
+}

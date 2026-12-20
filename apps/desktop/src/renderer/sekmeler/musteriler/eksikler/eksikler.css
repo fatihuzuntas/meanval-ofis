@@ -1,0 +1,32 @@
+/* Müşteriler > Eksikler; yalnız --t-* tasarım jetonları. */
+.eksikler { display: flex; flex-direction: column; gap: 16px; }
+.eksik-musteri { display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px solid var(--t-cizgi); border-radius: 8px; background: var(--t-yuzey); }
+.eksik-baslik { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.eksik-baslik h3 { margin: 0; overflow-wrap: anywhere; }
+.eksik-iliski { display: inline-flex; align-items: center; gap: 6px; margin-inline-start: auto; }
+.eksik-hizmet { display: flex; flex-direction: column; gap: 8px; min-inline-size: 0; margin: 0; padding: 8px 12px; border: 1px solid var(--t-cizgi); border-radius: 6px; }
+.eksik-hizmet legend { padding-inline: 4px; font-weight: 600; overflow-wrap: anywhere; }
+.eksik-hizmet[data-pasif='true'] { border-color: var(--t-durgun-cizgi); background: var(--t-durgun-zemin); }
+.eksik-guncel { margin: 0; overflow-wrap: anywhere; }
+.eksik-rozetler { display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
+.eksik-alanlar { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 8px 12px; }
+.eksik-alanlar label { display: flex; flex-direction: column; gap: 2px; min-inline-size: 0; }
+.eksik-alanlar input, .eksik-alanlar select { inline-size: 100%; min-inline-size: 0; }
+.eksik-tutar { display: contents; }
+.eksik-eylemler { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.eksik-sorunlar { margin: 0; padding: 0; list-style: none; color: var(--t-hata-metin); }
+ul.eksik-sorunlar:empty { display: none; }
+.eksik-yeni { border-style: dashed; }
+.eksik-yeni-musteri { display: flex; flex-direction: column; gap: 12px; padding: 12px; border: 1px dashed var(--t-cizgi); border-radius: 8px; }
+.eksik-yeni-musteri h3 { margin: 0; }
+.eksik-hizmet-blok { display: flex; flex-direction: column; gap: 8px; }
+.eksik-odemeler { display: flex; flex-direction: column; gap: 6px; padding-inline-start: 12px; }
+.eksik-odemeler h4 { margin: 0; }
+.eksik-odemeler ul { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.eksik-odeme { display: flex; flex-direction: column; gap: 6px; padding: 6px 8px; border: 1px solid var(--t-cizgi); border-radius: 6px; }
+.eksik-odeme-ozet { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.eksik-odeme-ad { font-weight: 600; overflow-wrap: anywhere; }
+.eksik-odeme-form { display: flex; flex-direction: column; gap: 6px; }
+.eksik-odeme-form label { display: flex; flex-direction: column; gap: 2px; }
+.eksik-odeme-form input { inline-size: 100%; min-inline-size: 0; }
+@media (max-width: 600px) { .eksik-iliski { margin-inline-start: 0; } }

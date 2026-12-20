@@ -1,0 +1,2 @@
+.fatura-ozet { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
+.fatura-ozet > * { flex: 1 1 10rem; }

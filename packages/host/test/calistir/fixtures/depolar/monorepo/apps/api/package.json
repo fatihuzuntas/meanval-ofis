@@ -1,0 +1,1 @@
+{ "name": "api", "private": true, "scripts": { "start:dev": "nest start --watch", "start": "nest start" }, "dependencies": { "@nestjs/core": "11.0.0" } }

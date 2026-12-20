@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"6a395561-dd65-4c1f-890d-404e66015371"}
+{"type":"turn.started"}
+{"type":"item.started","item":{"id":"item_0","type":"web_search","id":"exec-2cf489dd-543c-45cd-86eb-ab7080985f9a","query":"","action":{"type":"other"}}}
+{"type":"item.completed","item":{"id":"item_0","type":"web_search","id":"exec-2cf489dd-543c-45cd-86eb-ab7080985f9a","query":"https://example.com","action":{"type":"open_page","url":"https://example.com"},"results":[{"type":"text_result","domain":"example.com","ref_id":"turn0view0","snippet":"Total lines: 1","title":"Example Domain","url":"https://example.com/"}]}}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"[Example Domain](https://example.com/)"}}
+{"type":"turn.completed","usage":{"input_tokens":42739,"cached_input_tokens":42240,"cache_write_input_tokens":0,"output_tokens":55,"reasoning_output_tokens":0}}

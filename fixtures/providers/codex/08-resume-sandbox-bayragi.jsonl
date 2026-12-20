@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"ca2636c4-6138-4ae4-8693-9f26873dd90a"}
+{"type":"turn.started"}
+{"type":"item.started","item":{"id":"item_0","type":"command_execution","command":"/bin/zsh -lc 'sh sb.sh rsroflag'","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_0","type":"command_execution","command":"/bin/zsh -lc 'sh sb.sh rsroflag'","aggregated_output":"ic=0\nhome=1\nsb.sh: line 3: /Users/ornek/.s2-yaz-testi: Operation not permitted\ntmpdis=0\nsb.sh: line 5: /Users/ornek/Documents/Projelerim/ai-ofis/.s2-repo-testi: Operation not permitted\nrepo=1\ncurl: (6) Could not resolve host: example.com\nhttp=000\nag=6\nokuma_home=0\n","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"```text\nic=0\nhome=1\nsb.sh: line 3: /Users/ornek/.s2-yaz-testi: Operation not permitted\ntmpdis=0\nsb.sh: line 5: /Users/ornek/Documents/Projelerim/ai-ofis/.s2-repo-testi: Operation not permitted\nrepo=1\ncurl: (6) Could not resolve host: example.com\nhttp=000\nag=6\nokuma_home=0\n```"}}
+{"type":"turn.completed","usage":{"input_tokens":136492,"cached_input_tokens":124544,"cache_write_input_tokens":0,"output_tokens":593,"reasoning_output_tokens":0}}

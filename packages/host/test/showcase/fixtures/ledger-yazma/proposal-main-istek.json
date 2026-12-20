@@ -1,0 +1,21 @@
+{
+  "mutation_key": "teklif:ana:0001",
+  "customer_id": "11111111-1111-4111-8111-111111111111",
+  "customer_expected_revision": 3,
+  "kind": "ana",
+  "parent_proposal_id": null,
+  "title": "Yeni site",
+  "description_html": null,
+  "sections": [
+    {
+      "title": "Tasarım"
+    },
+    {
+      "title": "Yönetim paneli"
+    }
+  ],
+  "total_minor": 20000,
+  "currency": "USD",
+  "valid_until": "2026-12-31",
+  "pricing_ref": "sk-fedcba9876543210fedcba9876543210"
+}

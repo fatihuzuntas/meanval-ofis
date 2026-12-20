@@ -1,0 +1,25 @@
+/* Kişisel bölüm seçicisi: yatay segment kontrol. */
+.kisisel-segment {
+  display: flex; flex-wrap: wrap; gap: 2px; padding: 3px; margin: 0 0 16px; max-width: 520px; min-width: 0;
+  background: var(--t-zemin); border: 1px solid var(--t-cizgi); border-radius: 999px;
+}
+.kisisel-segment button {
+  flex: 1 1 88px; min-width: 0; padding: 5px 12px; border: 1px solid transparent; border-radius: 999px;
+  background: transparent; color: var(--t-soluk); font-weight: 400; white-space: nowrap;
+}
+.kisisel-segment button:hover:not(:disabled) { color: var(--t-metin); }
+.kisisel-segment button[aria-selected="true"] {
+  background: var(--t-yuzey-2); color: var(--t-metin); font-weight: 600; border-color: var(--t-cizgi);
+}
+.kisisel-segment button:focus-visible { outline: 2px solid var(--t-odak); outline-offset: 1px; }
+
+/* Bölüm başlığı ve Yenile aynı satırda, alt çizgide hizalı. */
+.kisisel-icerik .sekme-basligi { margin-bottom: 16px; }
+.kisisel-icerik .sekme-basligi h2 { margin: 0 auto 0 0; }
+/* Bugün altındaki kartlar eşit dikey aralık. */
+.kisisel-panel > section, .kisisel-panel > .kart { margin-top: 0; margin-bottom: 16px; }
+
+.ilan-tablo-kaydir { overflow-x: auto; }
+.ilan-tablo-kaydir:focus-visible { outline: 2px solid var(--t-odak); outline-offset: -2px; }
+.ilan-tablo-kaydir th[scope="row"] { min-width: 12rem; }
+.ilan-adresi { overflow-wrap: anywhere; }

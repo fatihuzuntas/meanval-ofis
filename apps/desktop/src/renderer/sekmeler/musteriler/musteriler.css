@@ -1,0 +1,18 @@
+/* Müşteriler sekmesi ve detay tabloları; yalnız --t-* tasarım jetonları. */
+.musteri-araclar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-block: 8px; }
+.musteri-ad-dugme { font-weight: 600; text-align: left; }
+.musteri-rozetler { display: flex; flex-wrap: wrap; gap: 4px; margin-block-start: 4px; }
+.musteri-tutar-listesi { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.musteri-silindi { opacity: 0.65; color: var(--t-soluk); }
+
+.musteri-tablo-kabi { overflow: auto; max-inline-size: 100%; }
+.musteri-tablo { border-collapse: separate; border-spacing: 0; }
+.musteri-tablo thead th { position: sticky; inset-block-start: 0; z-index: 1; background: var(--t-zemin); }
+.musteri-tablo .tek-satir { white-space: nowrap; }
+
+/* 12 aylık bakım görünümü: hücre metni dar sütunda kırılır; ton yalnız sol çizgi, anlam metinde. */
+.bakim-serit td { min-inline-size: 9rem; vertical-align: top; }
+.bakim-oge { border-inline-start: 3px solid var(--t-soluk); padding-inline-start: 6px; }
+.bakim-oge[data-ton='hata'] { border-inline-start-color: var(--t-hata-cizgi); }
+.bakim-oge[data-ton='uyari'] { border-inline-start-color: var(--t-uyari-cizgi); }
+.bakim-oge[data-ton='iyi'] { border-inline-start-color: var(--t-iyi-cizgi); }

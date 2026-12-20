@@ -1,0 +1,31 @@
+{
+  "experimental": false,
+  "adimlar": [
+    {
+      "yontem": "initialize",
+      "yanit": {
+        "id": 1,
+        "result": {
+          "userAgent": "ai-ofis-spike/0.171.0 (Mac OS 26.5.0; arm64) unknown (ai-ofis-spike; 0.0.0)",
+          "codexHome": "<DENEME>/bosHome",
+          "platformFamily": "unix",
+          "platformOs": "macos"
+        }
+      }
+    },
+    {
+      "yontem": "account/rateLimits/read",
+      "sureMs": 1,
+      "yanit": {
+        "error": {
+          "code": -32600,
+          "message": "codex account authentication required to read rate limits"
+        },
+        "id": 2
+      }
+    }
+  ],
+  "bildirimler": [
+    "remoteControl/status/changed"
+  ]
+}

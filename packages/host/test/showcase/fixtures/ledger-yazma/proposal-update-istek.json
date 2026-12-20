@@ -1,0 +1,9 @@
+{
+  "mutation_key": "teklif:guncelle:0001",
+  "expected_revision": 1,
+  "set": {
+    "total_minor": 6500000,
+    "valid_until": "2026-12-31",
+    "status": "kabul"
+  }
+}

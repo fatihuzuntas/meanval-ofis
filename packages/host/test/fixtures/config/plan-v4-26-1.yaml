@@ -1,0 +1,53 @@
+# Plan v4 §26.1 ofis.yaml (surum: 4) örneği
+surum: 4
+ofis: { ad: "Meanval Ofis", takmaAd: "Stüdyo Ofis", saatDilimi: Europe/Istanbul }
+
+kurumlar:
+  meanval:      { ad: "Meanval",      takmaAd: "Kurum A", renk: "#2F80ED" }
+  ark:          { ad: "ARK",          takmaAd: "Kurum B", renk: "#27AE60",
+                  github: { repolar: [ornek-gelistirici/ark-sso, ornekkullanici/ark-web] } }
+  selvi:      { ad: "Selvi",      takmaAd: "Kurum C", renk: "#F2994A",
+                  github: { sahipler: [Selvi-Project] } }
+  atlas: { ad: "Atlas", takmaAd: "Kurum D", renk: "#9B51E0",
+                  github: { repolar: [ornek-gelistirici/atlas] } }
+  kisisel:      { ad: "Kişisel",      takmaAd: "Özel",    renk: "#56CCF2" }
+
+odalar:
+  - { id: beyin,    ad: "Beyin Takımı" }
+  - { id: yonetim-finans, kurum: meanval, ad: "Ofis Yönetimi / Satış & Finans" }
+  - { id: studyo,   kurum: meanval, ad: "Stüdyo", renk: "#F2994A" }
+  - { id: ark-ofis, kurum: ark,     ad: "ARK",    renk: "#27AE60" }
+
+projeler:
+  crm-vitrin: { kurum: meanval }
+  ark-sso:              { kurum: ark, yol: ~/Projects/ark-sso, oda: ark-ofis }
+  ark-web:              { kurum: ark }
+  Selvi:              { kurum: selvi }
+  atlas:         { kurum: atlas }
+
+crm: { kaynak: crm-vitrin, sir: ofis.showcase.service }
+
+ortamlar:
+  coolify:
+    - { id: main,     kurum: meanval,      url: "https://coolify.meanval.example", sir: ofis.coolify.main.ro }
+    - { id: arksso,   kurum: ark,          url: "https://coolify.ark.example",     sir: ofis.coolify.arksso.ro }
+    - { id: selvi,  kurum: selvi,      url: "https://coolify.selvi.example", sir: ofis.coolify.selvi.ro }
+    - { id: atlas, kurum: atlas, url: "https://coolify.atlas.example", sir: ofis.coolify.atlas.ro }
+
+finans: { yenilemeDk: 15 }
+vade:   { pencereGun: [30, 7, 0] }
+
+telegram:
+  ozetBolumleri: kurum
+  dugmeYaniti: false
+  olaylar: [gunluk_ozet, payment_due, service_expiring, task_done, approval_pending, coolify_unhealthy,
+            bill_due, kisisel_hatirlatma]
+
+kisisel:
+  ilac:   { etkin: false, telegram: dugmeli,
+            ertelemeDk: 15, enFazlaErteleme: 4, gecerlilikDk: 120,
+            macBildirimdeAd: false, kayitModunda: gonder }
+  takvim: { etkin: false, ufukGun: 14, telegramVarsayilan: saat, googleIstemciId: "" }
+  finans: { etkin: false }
+  notlar: { etkin: false, telegram: sayi }
+  ilan:   { etkin: false }

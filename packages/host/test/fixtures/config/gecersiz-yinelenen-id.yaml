@@ -1,0 +1,13 @@
+surum: 4
+ofis:
+  ad: "Meanval Ofis"
+kurumlar:
+  meanval:
+    ad: "Meanval"
+  kisisel:
+    ad: "Kişisel"
+odalar:
+  - id: studyo
+    ad: "Stüdyo 1"
+  - id: studyo
+    ad: "Stüdyo 2"

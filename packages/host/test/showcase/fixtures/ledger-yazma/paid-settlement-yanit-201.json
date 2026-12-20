@@ -1,0 +1,28 @@
+{
+  "replay": false,
+  "mutation_key": "ornek:tahsilat:0002",
+  "receipt_id": "00000000-0000-4000-8000-0000000000df",
+  "created_at": "2026-11-25T09:00:00.000Z",
+  "result": {
+    "payment": {
+      "id": "f0000000-0000-4000-8000-000000000002",
+      "revision": 2,
+      "status": "odendi",
+      "paid_date": "2026-11-25",
+      "collection_ref": "EFT-2026-0102",
+      "amount_minor": 10000,
+      "currency": "USD"
+    },
+    "settlement": {
+      "amount_minor": 506300,
+      "currency": "TRY",
+      "fx_rate_e4": 506286,
+      "fx_rate_date": "2026-11-24",
+      "fx_source": "tcmb_satis",
+      "covered_minor": 10000,
+      "mode": "tam"
+    },
+    "remainder": null
+  },
+  "request_id": "00000000-0000-4000-8000-000000000143"
+}

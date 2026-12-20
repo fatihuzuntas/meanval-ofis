@@ -1,0 +1,26 @@
+/* Görev kartı koşu bilgileri: kullanım satırı, rozetler, yapılacaklar listesi. */
+.kosu-bilgisi { display: grid; gap: 4px; margin: 6px 0; }
+.kosu-bilgisi > p { margin: 0; }
+.kosu-kullanim { cursor: help; }
+.kosu-rozetler { display: flex; flex-wrap: wrap; gap: 4px; }
+.yapilacaklar { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 13px; }
+.yapilacak { display: flex; gap: 6px; align-items: baseline; min-width: 0; overflow-wrap: anywhere; position: relative; }
+.yapilacak-ikon { flex: none; width: 1.2em; text-align: center; }
+.yapilacak.bitti { color: var(--t-soluk); }
+.yapilacak.suruyor { font-weight: 600; }
+.yapilacak-durum { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.komut-menusu { display: inline-flex; align-items: center; gap: 6px; margin: 0; max-width: 100%; }
+.komut-menusu select { max-width: 100%; min-width: 0; }
+.model-effort { margin: 0; }
+.model-effort > summary { cursor: pointer; font-size: 12px; }
+.model-effort-alanlar { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; margin-top: 6px; }
+.model-effort-alanlar label { display: grid; gap: 2px; margin: 0; min-width: 0; }
+.model-effort-alanlar input { max-width: 100%; }
+
+.kosu-tarayici { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; min-width: 0; }
+.kosu-adres { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--t-soluk); font-size: 12px; }
+.tarayici-goruntu { margin: 0; }
+.tarayici-goruntu button { padding: 0; border: 1px solid var(--cizgi, currentColor); background: none; cursor: zoom-in; max-width: 100%; }
+.tarayici-goruntu img { display: block; width: 240px; max-width: 100%; height: auto; }
+.tarayici-goruntu button[aria-expanded='true'] { cursor: zoom-out; }
+.tarayici-goruntu button[aria-expanded='true'] img { width: 100%; }

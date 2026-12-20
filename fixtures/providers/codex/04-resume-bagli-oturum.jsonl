@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"b11dfafc-898b-45fc-80e1-d0d917618192"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"`not.txt` dosyasına “ikinci satir” satırını eklemiştim."}}
+{"type":"turn.completed","usage":{"input_tokens":55271,"cached_input_tokens":43776,"cache_write_input_tokens":0,"output_tokens":168,"reasoning_output_tokens":0}}

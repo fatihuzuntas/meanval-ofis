@@ -1,0 +1,6 @@
+{
+  "mutation_key": "fatura:muaf:0001",
+  "expected_revision": 1,
+  "exempt": true,
+  "reason": "Belgeli masraf iadesi"
+}

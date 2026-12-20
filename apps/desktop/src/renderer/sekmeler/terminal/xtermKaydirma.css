@@ -1,0 +1,10 @@
+/* xterm 6 dikey kaydırma çubuğu: varsayılan kaydırma bitince söner; burada geçmiş varken hep görünür.
+   Gerek yokken (.invisible, sönme sınıfı yok) gizli kalır; sönme sınıfı yalnız etkinlikten sonra gelir. */
+.xterm .xterm-scrollable-element > .scrollbar.vertical.invisible.fade {
+  opacity: 1;
+  pointer-events: auto;
+  transition: none;
+}
+.xterm .xterm-scrollable-element > .scrollbar.vertical > .slider {
+  border-radius: 4px;
+}

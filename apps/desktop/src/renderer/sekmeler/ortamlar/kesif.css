@@ -1,0 +1,4 @@
+/* Keşif kartı: başlık solda, eylem sağda aynı hizada. */
+.kesif-ust { justify-content: space-between; flex-wrap: nowrap; min-block-size: var(--kontrol-y); }
+.kesif-ust > button { flex-shrink: 0; margin-inline-start: auto; }
+.kesif-ust + * { margin-block-start: 8px; }

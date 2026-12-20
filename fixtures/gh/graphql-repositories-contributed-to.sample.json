@@ -1,0 +1,31 @@
+{
+  "_meta": {
+    "endpoint": "POST /graphql (viewer.repositoriesContributedTo)",
+    "note": "Redakte yanit sekli ornegi (2 kayit). contributionsCollection ozel katkilari restrictedContributionsCount altinda gizlediginde bile, sahibi baskasi olan katki yapilmis ozel/acik repolari dondurur."
+  },
+  "data": {
+    "viewer": {
+      "repositoriesContributedTo": {
+        "totalCount": 31,
+        "nodes": [
+          {
+            "nameWithOwner": "<DIGER_HESAP_ID>/<ORTAK_OZEL_REPO>",
+            "isPrivate": true,
+            "owner": {
+              "login": "<DIGER_HESAP_ID>"
+            },
+            "viewerPermission": "WRITE"
+          },
+          {
+            "nameWithOwner": "<HARICI_ORG>/<ACIK_KAYNAK_REPO>",
+            "isPrivate": false,
+            "owner": {
+              "login": "<HARICI_ORG>"
+            },
+            "viewerPermission": "READ"
+          }
+        ]
+      }
+    }
+  }
+}

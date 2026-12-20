@@ -1,0 +1,15 @@
+/* Composer görsel ekleri: sürükle-bırak vurgusu ve küçük resimli çipler (tasarim/jetonlar.css jetonlarıyla). */
+.composer.ek-surukle { outline: 2px dashed var(--t-odak); outline-offset: -4px; background: var(--t-surec-zemin); }
+.ek-bilgi { margin: 4px 0 0; font-size: 12px; color: var(--t-soluk); }
+.ek-bilgi[role="alert"] { color: var(--t-hata-metin); }
+.ek-liste { margin-top: 6px; }
+.t-cip.ek-cip { padding: 3px 6px 3px 3px; max-width: 260px; }
+.t-cip.ek-cip::before { display: none; }
+.t-cip.ek-cip[data-durum="hata"] { border-color: var(--t-hata-cizgi); background: var(--t-hata-zemin); color: var(--t-hata-metin); }
+.ek-kucuk { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; flex: none; background: var(--t-yuzey); }
+.ek-ad { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ek-boyut { color: var(--t-soluk); font-size: 11px; flex: none; }
+.ek-cip progress { width: 48px; height: 6px; flex: none; }
+.ek-cip button { padding: 0 6px; min-height: 0; line-height: 1.4; }
+.ek-cip button:focus-visible, .ek-ekle:focus-visible { outline: 2px solid var(--t-odak); outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) { .composer { transition: background-color .12s; } }

@@ -1,0 +1,101 @@
+/* Gömülü terminal: Görevler düzeni, sekmeler, panel, perde; soru kutusu çipi. Renkler jetonlardan. */
+/* Yükseklik: Görevler açıkken main boyut kabıdır; terminal 100cqh'den başlık payını düşüp kalan alanı doldurur,
+   en az ~12 satır (trm-govde 200px). Genişlik: kap .trm-sekme (öğe kendini sorgulayamaz); ~80 sütun için
+   iki sütun ancak 920px üstünde, altında yan liste terminalin altına iner. */
+main:has(> #panel-gorevler:not([hidden]) > .trm-sekme) { container: trm-ana / size; }
+main > #panel-gorevler:has(> .trm-sekme) { max-width: none; }
+.sekme-icerigi.trm-sekme { max-width: none; container: trm / inline-size; --trm-baslik: 38px; }
+.trm-sekme > .sekme-basligi { height: 30px; min-height: 0; margin-bottom: 8px; flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+.trm-sekme > .trm-duzen { margin-block-start: 0; }
+.trm-duzen {
+  display: grid; grid-template-columns: minmax(240px, 340px) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 16px;
+  height: calc(100cqh - var(--trm-baslik)); min-height: 300px;
+}
+.trm-sol { display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; overflow-y: auto; }
+.trm-sag { display: flex; flex-direction: column; gap: 6px; min-width: 0; min-height: 0; }
+.trm-sag.trm-dolu { min-height: min-content; }
+.trm-panel-kap { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }
+@container trm (max-width: 919px) {
+  .trm-duzen { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; height: auto; min-height: 0; }
+  .trm-sol { overflow-y: visible; }
+  .trm-sag { order: -1; }
+  .trm-sag.trm-dolu { height: calc(100cqh - var(--trm-baslik)); min-height: 300px; }
+}
+/* Sahnede panel sütunu terminal açıkken ~80 sütuna yetecek kadar genişler. */
+html.sahne-acik .uygulama:has(> main > #panel-gorevler:not([hidden]) .trm-dolu) > :is(main, .composer, .seritli, .kserit) {
+  width: min(100%, max(46vw, 700px));
+}
+/* Büyüt: terminal Görevler'in tamamını kaplar; başlık ve yan liste gizli, sahnede panel tam genişlik. */
+.trm-sekme[data-buyuk] { --trm-baslik: 0px; }
+.trm-sekme[data-buyuk] > .sekme-basligi { display: none; }
+.trm-sekme[data-buyuk] .trm-duzen { grid-template-columns: minmax(0, 1fr); }
+html.sahne-acik .uygulama:has(> main > #panel-gorevler:not([hidden]) > .trm-sekme[data-buyuk]) > :is(main, .composer, .seritli, .kserit) {
+  width: 100%; margin-left: 0;
+}
+/* Sahne araç çubuğu (sabit, panelin üstünde) genişleyen sütuna binmesin; Büyüt'te sahne görünmez, çubuk gizlenir. */
+html.sahne-acik:has(.uygulama > main > #panel-gorevler:not([hidden]) .trm-dolu) .sahne-araclari:not(.sinema-arac) {
+  max-width: calc(100vw - min(100vw, max(46vw, 700px)) - 24px);
+}
+html.sahne-acik:has(.uygulama > main > #panel-gorevler:not([hidden]) > .trm-sekme[data-buyuk]) .sahne-araclari:not(.sinema-arac) {
+  display: none;
+}
+/* Terminal açıkken yapılandırma onay şeridi kısalır (kendi içinde kayar); terminale yer kalır. */
+.uygulama:has(> main > #panel-gorevler:not([hidden]) .trm-dolu) > .kserit { max-height: min(40vh, 120px); }
+
+/* Sekmeler */
+.trm-sekmeler { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: thin; margin: 0; padding: 0; list-style: none; }
+.trm-sekme-ogesi { display: inline-flex; align-items: center; flex: none; max-width: 260px; border: 1px solid var(--t-cizgi); border-bottom: none; border-radius: 6px 6px 0 0; background: var(--t-yuzey-2); }
+.trm-sekme-ogesi[aria-current='true'] { background: var(--t-zemin); border-color: var(--t-cizgi-guclu); }
+.trm-sekme-ogesi > button { background: transparent; border: none; padding: 4px 8px; min-width: 0; }
+.trm-sekme-ad { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; max-width: 220px; }
+.trm-sekme-kapat { color: var(--t-soluk); }
+
+/* Panel */
+.trm-panel { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; gap: 6px; border: 1px solid var(--t-cizgi); border-radius: 0 6px 6px 6px; background: var(--t-zemin); padding: 8px; }
+.trm-panel-ust { display: flex; align-items: center; gap: 8px; min-width: 0; flex: none; }
+.trm-panel-baslik { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; color: var(--t-soluk); }
+.trm-uzaktan { flex: none; padding: 2px 6px; border-radius: 6px; font-size: 11px; background: var(--t-durgun-zemin); color: var(--t-durgun-metin); }
+.trm-sor { display: inline-flex; gap: 4px; }
+.trm-not { margin: 0; font-size: 12px; color: var(--t-uyari-metin); }
+.trm-durum { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px; font-size: 13px; background: var(--t-durgun-zemin); color: var(--t-durgun-metin); }
+.trm-durum[data-durum='guvenReddi'], .trm-durum[data-durum='kesildi'] { background: var(--t-uyari-zemin); color: var(--t-uyari-metin); }
+.trm-govde { position: relative; flex: 1 1 0; min-height: 200px; }
+.trm-xterm { position: absolute; inset: 0; overflow: hidden; }
+.trm-xterm .xterm { height: 100%; padding: 4px; box-sizing: border-box; }
+.trm-perde {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: var(--t-yuzey-2); color: var(--t-soluk); font-size: 14px; z-index: 2;
+}
+.trm-bos { display: flex; align-items: center; justify-content: center; min-height: 200px; color: var(--t-soluk); border: 1px dashed var(--t-cizgi); border-radius: 6px; padding: 16px; text-align: center; }
+
+/* Geçmiş */
+.trm-gecmis { display: flex; flex-direction: column; gap: 6px; }
+.trm-gecmis-baslik { margin: 0; font-size: 13px; }
+.trm-oturumlar { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.trm-oturum { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 6px; border-radius: 6px; border: 1px solid transparent; }
+.trm-oturum[aria-current='true'] { border-color: var(--t-cizgi-guclu); background: var(--t-yuzey-2); }
+.trm-oturum-ac { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; flex: 1 1 auto; min-width: 0; background: transparent; border: none; padding: 0; text-align: start; }
+.trm-oturum-metin { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.trm-oturum-ad { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.trm-oturum-alt { font-size: 11px; color: var(--t-soluk); }
+.trm-oturum[data-durum='canli'] .trm-oturum-alt { color: var(--t-iyi-metin); }
+.trm-dis > summary { cursor: pointer; font-size: 13px; }
+.trm-gun { display: flex; flex-direction: column; gap: 4px; }
+.trm-gun-baslik { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--t-soluk); padding: 2px 0; }
+.trm-gun[open] > .trm-gun-baslik { color: var(--t-metin); }
+.trm-gun-sayi { font-weight: 400; color: var(--t-soluk); margin-inline-start: 4px; }
+
+/* Soru kutusu çipi */
+.trm-cip-alani { display: flex; flex-direction: column; gap: 4px; }
+.trm-cip { display: flex; align-items: center; flex-wrap: wrap; gap: 0; font-size: 12px; color: var(--t-soluk); min-width: 0; }
+.trm-cip-hedef { color: var(--t-metin); font-weight: 600; }
+.trm-cip-degistir { background: transparent; border: none; padding: 0 2px; color: var(--t-odak); text-decoration: underline; min-height: 0; height: auto; }
+.trm-ozel { margin-inline-start: 6px; }
+.trm-gerekce { margin: 0; font-size: 11px; color: var(--t-soluk); }
+.trm-cip-duzen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.trm-cip-duzen label { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+.trm-yeni-eylem { display: flex; flex-direction: column; gap: 6px; }
+.trm-yeni-kart { border: 1px solid var(--t-uyari-cizgi); border-radius: 6px; padding: 8px 12px; }
+.trm-yaml-fark { margin: 6px 0 0; padding: 6px 8px; border-radius: 4px; background: var(--t-zemin); color: var(--t-metin); font-size: 11px; overflow-x: auto; }
+.cmp-gonder.cmp-ikincil { background: transparent; border-color: var(--t-cizgi); color: var(--t-metin); font-weight: 500; }
+.cmp-gonder.cmp-ikincil:hover:not(:disabled) { background: var(--t-yuzey-2); border-color: var(--t-cizgi-guclu); }

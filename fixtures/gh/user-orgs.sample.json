@@ -1,0 +1,26 @@
+{
+  "_meta": {
+    "endpoint": "GET /user/orgs?per_page=100",
+    "note": "Redakte yanit sekli ornegi (2 kayit)."
+  },
+  "samples": [
+    {
+      "login": "<ORG_1>",
+      "id": 300001,
+      "node_id": "O_kgDO<REDAKTE_1>",
+      "url": "https://api.github.com/orgs/<ORG_1>",
+      "repos_url": "https://api.github.com/orgs/<ORG_1>/repos",
+      "avatar_url": "https://avatars.githubusercontent.com/u/<REDAKTE>?v=4",
+      "description": "<ACIKLAMA_REDAKTE>"
+    },
+    {
+      "login": "<ORG_2>",
+      "id": 300002,
+      "node_id": "O_kgDO<REDAKTE_2>",
+      "url": "https://api.github.com/orgs/<ORG_2>",
+      "repos_url": "https://api.github.com/orgs/<ORG_2>/repos",
+      "avatar_url": "https://avatars.githubusercontent.com/u/<REDAKTE>?v=4",
+      "description": "<ACIKLAMA_REDAKTE>"
+    }
+  ]
+}

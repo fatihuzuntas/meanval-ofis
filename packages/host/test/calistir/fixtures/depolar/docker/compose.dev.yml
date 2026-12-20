@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8081:80"
+      - target: 443
+        published: 8443
+  db:
+    image: postgres:17
+    ports:
+      - "5432"
+      - "${DB_PORT:-5433}:5432"

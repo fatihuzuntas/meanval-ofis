@@ -1,0 +1,10 @@
+{
+  "code": "ownership_invalid",
+  "request_id": "77777777-7777-4777-8777-777777777777",
+  "issues": [
+    {
+      "path": "services.1.charge_mode",
+      "code": "musteri_oder_yansitilmaz"
+    }
+  ]
+}

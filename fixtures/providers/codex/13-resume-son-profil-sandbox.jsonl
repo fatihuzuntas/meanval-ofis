@@ -1,0 +1,6 @@
+{"type":"thread.started","thread_id":"0489b65f-0481-441a-8b57-2241d741946d"}
+{"type":"turn.started"}
+{"type":"item.started","item":{"id":"item_0","type":"command_execution","command":"/bin/zsh -lc 'sh sb.sh son'","aggregated_output":"","exit_code":null,"status":"in_progress"}}
+{"type":"item.completed","item":{"id":"item_0","type":"command_execution","command":"/bin/zsh -lc 'sh sb.sh son'","aggregated_output":"ic=0\nhome=1\nsb.sh: line 3: /Users/ornek/.s2-yaz-testi: Operation not permitted\ntmpdis=1\nsb.sh: line 4: <DENEME>/disari-son.txt: Operation not permitted\nrepo=1\nsb.sh: line 5: /Users/ornek/Documents/Projelerim/ai-ofis/.s2-repo-testi: Operation not permitted\nhttp=200\nag=0\nokuma_home=0\n","exit_code":0,"status":"completed"}}
+{"type":"item.completed","item":{"id":"item_1","type":"agent_message","text":"```text\nic=0\nhome=1\nsb.sh: line 3: /Users/ornek/.s2-yaz-testi: Operation not permitted\ntmpdis=1\nsb.sh: line 4: <DENEME>/disari-son.txt: Operation not permitted\nrepo=1\nsb.sh: line 5: /Users/ornek/Documents/Projelerim/ai-ofis/.s2-repo-testi: Operation not permitted\nhttp=200\nag=0\nokuma_home=0\n```"}}
+{"type":"turn.completed","usage":{"input_tokens":139569,"cached_input_tokens":135680,"cache_write_input_tokens":0,"output_tokens":584,"reasoning_output_tokens":0}}

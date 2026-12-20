@@ -1,0 +1,175 @@
+{
+  "experimental": false,
+  "adimlar": [
+    {
+      "yontem": "initialize",
+      "yanit": {
+        "id": 1,
+        "result": {
+          "userAgent": "ai-ofis-spike/0.171.0 (Mac OS 26.5.0; arm64) unknown (ai-ofis-spike; 0.0.0)",
+          "codexHome": "/Users/ornek/.codex",
+          "platformFamily": "unix",
+          "platformOs": "macos"
+        }
+      }
+    },
+    {
+      "yontem": "account/rateLimits/read",
+      "sureMs": 725,
+      "yanit": {
+        "id": 2,
+        "result": {
+          "ordinaryUsageAllowed": false,
+          "rateLimits": {
+            "limitId": "codex",
+            "limitName": null,
+            "normalModelSlug": null,
+            "primary": {
+              "usedPercent": 100,
+              "windowDurationMins": 10080,
+              "resetsAt": 1795342893
+            },
+            "secondary": null,
+            "credits": {
+              "hasCredits": true,
+              "unlimited": false,
+              "balance": "<BAKIYE>"
+            },
+            "individualLimit": null,
+            "spendControlReached": false,
+            "planType": "pro",
+            "rateLimitReachedType": "rate_limit_reached"
+          },
+          "rateLimitsByLimitId": {
+            "codex": {
+              "limitId": "codex",
+              "limitName": null,
+              "normalModelSlug": null,
+              "primary": {
+                "usedPercent": 100,
+                "windowDurationMins": 10080,
+                "resetsAt": 1795342893
+              },
+              "secondary": null,
+              "credits": {
+                "hasCredits": true,
+                "unlimited": false,
+                "balance": "<BAKIYE>"
+              },
+              "individualLimit": null,
+              "spendControlReached": false,
+              "planType": "pro",
+              "rateLimitReachedType": "rate_limit_reached"
+            }
+          },
+          "rateLimitResetCredits": {
+            "availableCount": 2,
+            "credits": [
+              {
+                "id": "<KREDI_ID>",
+                "resetType": "codexRateLimits",
+                "status": "available",
+                "grantedAt": 1793572383,
+                "expiresAt": 1796164383,
+                "title": "Full reset",
+                "description": "Thanks for using Codex! You've been granted one free rate limit reset."
+              },
+              {
+                "id": "<KREDI_ID>",
+                "resetType": "codexRateLimits",
+                "status": "available",
+                "grantedAt": 1794522512,
+                "expiresAt": 1797114512,
+                "title": "Full reset",
+                "description": "Thanks for using Codex! You've been granted one free rate limit reset."
+              }
+            ]
+          },
+          "accountId": "<HESAP_ID>",
+          "rateLimitUpsell": null
+        }
+      }
+    },
+    {
+      "yontem": "account/rateLimits/read",
+      "sureMs": 395,
+      "yanit": {
+        "id": 3,
+        "result": {
+          "ordinaryUsageAllowed": false,
+          "rateLimits": {
+            "limitId": "codex",
+            "limitName": null,
+            "normalModelSlug": null,
+            "primary": {
+              "usedPercent": 100,
+              "windowDurationMins": 10080,
+              "resetsAt": 1795342892
+            },
+            "secondary": null,
+            "credits": {
+              "hasCredits": true,
+              "unlimited": false,
+              "balance": "<BAKIYE>"
+            },
+            "individualLimit": null,
+            "spendControlReached": false,
+            "planType": "pro",
+            "rateLimitReachedType": "rate_limit_reached"
+          },
+          "rateLimitsByLimitId": {
+            "codex": {
+              "limitId": "codex",
+              "limitName": null,
+              "normalModelSlug": null,
+              "primary": {
+                "usedPercent": 100,
+                "windowDurationMins": 10080,
+                "resetsAt": 1795342892
+              },
+              "secondary": null,
+              "credits": {
+                "hasCredits": true,
+                "unlimited": false,
+                "balance": "<BAKIYE>"
+              },
+              "individualLimit": null,
+              "spendControlReached": false,
+              "planType": "pro",
+              "rateLimitReachedType": "rate_limit_reached"
+            }
+          },
+          "rateLimitResetCredits": {
+            "availableCount": 2,
+            "credits": [
+              {
+                "id": "<KREDI_ID>",
+                "resetType": "codexRateLimits",
+                "status": "available",
+                "grantedAt": 1793572383,
+                "expiresAt": 1796164383,
+                "title": "Full reset",
+                "description": "Thanks for using Codex! You've been granted one free rate limit reset."
+              },
+              {
+                "id": "<KREDI_ID>",
+                "resetType": "codexRateLimits",
+                "status": "available",
+                "grantedAt": 1794522512,
+                "expiresAt": 1797114512,
+                "title": "Full reset",
+                "description": "Thanks for using Codex! You've been granted one free rate limit reset."
+              }
+            ]
+          },
+          "accountId": "<HESAP_ID>",
+          "rateLimitUpsell": null
+        }
+      }
+    }
+  ],
+  "bildirimler": [
+    "remoteControl/status/changed",
+    "account/updated"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "mutation_key": "ornek:tahsilat:0001",
+  "expected_revision": 1,
+  "paid_date": "2026-11-24",
+  "collection_ref": "EFT-2026-0101",
+  "settlement": {
+    "amount_minor": 500000,
+    "currency": "TRY",
+    "fx_rate_e4": 500000,
+    "fx_rate_date": "2026-11-23",
+    "fx_source": "tcmb_satis",
+    "covered_minor": 10000,
+    "mode": "kismi"
+  }
+}

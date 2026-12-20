@@ -1,0 +1,14 @@
+/* Kim ne yapabilir: hücrede yalnız durum rozeti; kanıt ayrıntısı <details> içinde; ilk sütun sabit. */
+.yetenek-tablo table { min-inline-size: 760px; margin-block: 0 16px; }
+.yetenek-tablo th:first-child, .yetenek-tablo th.yetenek-ad {
+  position: sticky; inset-inline-start: 0; z-index: 1; background: var(--t-zemin); min-inline-size: 180px; max-inline-size: 260px;
+  border-inline-end: 1px solid var(--t-cizgi);
+}
+.yetenek-tablo td { min-inline-size: 110px; }
+.yetenek-tablo th.yetenek-ad > div { margin-block-start: 4px; }
+.yetenek-ayrinti { margin-block-start: 4px; font-size: 12px; }
+.yetenek-ayrinti summary { cursor: pointer; color: var(--t-soluk); }
+.yetenek-ayrinti summary:focus-visible { outline: 2px solid var(--t-odak); outline-offset: 2px; border-radius: 4px; }
+.yetenek-ayrinti[open] { min-inline-size: 200px; }
+.yetenek-ayrinti .ipucu { margin-block-start: 2px; }
+.yetenek-tablo .yetenek-ad { font-size: inherit; color: var(--t-metin); font-weight: inherit; text-align: start; }

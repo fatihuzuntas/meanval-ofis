@@ -1,0 +1,59 @@
+# Meanval Ofis örnek yapılandırması (surum 4). Tüm adlar ve yollar sentetiktir.
+# Kullanım: bu dosyayı ~/MeanvalOfis/ofis.yaml olarak kopyala (ya da OFIS_YAML=/yol/ofis.yaml ver) ve düzenle.
+# Şema: packages/contracts/src/ofisYaml.ts. Geçersiz düzenleme son geçerli yapılandırmayı korur.
+surum: 4
+ofis:
+  ad: "Örnek Ofis" # ana tabela adı
+  saatDilimi: Europe/Istanbul
+  # İsteğe bağlı: sahne tabelasında ve patron hapında görünen ad. Verilmezse genel etiket kullanılır.
+  # sahip:
+  #   ad: "Ayşe Örnek"
+
+# Kurumlar sırası = 3B kanat sırası. `meanval` ve `kisisel` ayrılmış kimliklerdir.
+kurumlar:
+  meanval:
+    ad: "Meanval"
+    renk: "#2F80ED"
+    # İsteğe bağlı: kurum eşleme kartında bu kuruma önerilecek proje kimlikleri
+    # (bir proje yalnız bir kurumun listesinde olabilir).
+    projeTohumlari: [ornek-site]
+    # İsteğe bağlı: amblem anahtarı (^[a-z0-9-]{1,32}$). `meanval` amblemi pakete gömülüdür; diğer anahtarlar için
+    # <ofis.yaml dizini>/amblemler/<anahtar>.png dosyası koyulur (en çok 256 KB, sembolik bağ olmaz).
+    amblem: meanval
+  kisisel:
+    ad: "Kişisel"
+    renk: "#56CCF2"
+
+hesaplar:
+  - id: claude-ana
+    saglayici: claude
+    home: varsayilan
+
+odalar:
+  - id: studyo
+    kurum: meanval
+    ad: "Stüdyo"
+    renk: "#F2994A"
+
+projeler:
+  ornek-site:
+    kurum: meanval
+    yol: ~/Projects/ornek-site
+    durum: aktif
+    oda: studyo
+    port: 4100
+    sorumlu:
+      saglayici: claude
+      model: sonnet
+      hesap: claude-ana
+
+kalkan:
+  varsayilan: acik
+
+# İsteğe bağlı: ek iş fiyatı kalibrasyon formunun ön dolgusu (yalnız kayıtlı alanı olmayan form alanlarını doldurur).
+# fiyat:
+#   kalibrasyonOnDolgu:
+#     paraBirimi: TRY
+#     saatlikKurus: 100000
+
+# crm, telegram, mobil ve kisisel.ilan blokları yoksa ilgili modüller kapalıdır.

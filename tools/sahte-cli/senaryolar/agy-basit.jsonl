@@ -1,0 +1,4 @@
+{"t":"stdout","veri":"{\"event\":\"init\",\"conversation_id\":\"sentetik-agy\",\"init\":{\"model\":\"gemini-4-hydrogen-low\",\"cwd\":\"<DENEME>\"}}"}
+{"t":"stdout","veri":"{\"event\":\"step_update\",\"step_update\":{\"conversation_id\":\"sentetik-agy\",\"step_index\":1,\"state\":\"ACTIVE\",\"step_type\":\"agent_response\",\"text_delta\":\"Sentetik yanıt\"}}"}
+{"t":"stdout","veri":"{\"event\":\"result\",\"result\":{\"conversation_id\":\"sentetik-agy\",\"status\":\"SUCCESS\",\"response\":\"Sentetik yanıt\",\"num_turns\":1,\"usage\":{\"input_tokens\":10,\"output_tokens\":5,\"cache_read_tokens\":0,\"total_tokens\":15}}}"}
+{"t":"cikis","kod":0}

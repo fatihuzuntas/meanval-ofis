@@ -1,0 +1,6 @@
+{
+  "name": "kukla-express",
+  "private": true,
+  "scripts": { "start": "node index.js" },
+  "dependencies": { "express": "5.0.0" }
+}

@@ -1,0 +1,21 @@
+{"t":0,"not":"1. Görev gelir, plan kartı","olay":{"type":"gorev.olustu","ts":0,"gorevId":"demo-gorev-1","calisanId":"genel-mudur"}}
+{"t":1,"not":"2. GM kalkar, Büyüme odasının kapısına yürür","olay":{"type":"plan.hazir","ts":1000,"gorevId":"demo-gorev-1","calisanId":"genel-mudur","hedefCalisanId":"seo-geo","adimlar":[{"calisanId":"seo-geo"},{"calisanId":"acmeSite"}]}}
+{"t":5,"not":"3. SEO/GEO Denetçisi işe başlar","olay":{"type":"adim.basladi","ts":5000,"gorevId":"demo-gorev-1","adimId":"demo-adim-1","runId":"demo-r1","calisanId":"seo-geo","projeId":"acmeSite","ozet":"Acme Site SEO denetimi"}}
+{"t":5,"olay":{"type":"started","ts":5000,"provider":"demo","accountId":"demo","runId":"demo-r1","seq":0}}
+{"t":6,"olay":{"type":"tool_use","ts":6000,"provider":"demo","accountId":"demo","runId":"demo-r1","seq":1,"phase":"start","kind":"web_search","ad":"web_search","ozet":"site denetimi"}}
+{"t":9.5,"olay":{"type":"done","ts":9500,"provider":"demo","accountId":"demo","runId":"demo-r1","seq":2,"rapor":"SEO raporu hazır"}}
+{"t":12,"not":"4. Devir: ışık izi Stüdyo'ya","olay":{"type":"adim.devir","ts":12000,"gorevId":"demo-gorev-1","calisanId":"seo-geo","hedefCalisanId":"acmeSite"}}
+{"t":12.5,"olay":{"type":"adim.basladi","ts":12500,"gorevId":"demo-gorev-1","adimId":"demo-adim-2","runId":"demo-r2","calisanId":"acmeSite","projeId":"acmeSite","ozet":"İçerik düzeltmeleri"}}
+{"t":12.5,"olay":{"type":"started","ts":12500,"provider":"demo","accountId":"demo","runId":"demo-r2","seq":0}}
+{"t":13.5,"olay":{"type":"tool_use","ts":13500,"provider":"demo","accountId":"demo","runId":"demo-r2","seq":1,"phase":"start","kind":"read","ad":"read","ozet":"CLAUDE.md"}}
+{"t":15.5,"olay":{"type":"tool_use","ts":15500,"provider":"demo","accountId":"demo","runId":"demo-r2","seq":2,"phase":"start","kind":"file_change","ad":"edit","ozet":"src/icerik/sss.md"}}
+{"t":17.5,"olay":{"type":"tool_use","ts":17500,"provider":"demo","accountId":"demo","runId":"demo-r2","seq":3,"phase":"start","kind":"command","ad":"bash","ozet":"pnpm build"}}
+{"t":20,"not":"5. Onay bekliyor: git push kartı","olay":{"type":"waiting_permission","ts":20000,"provider":"demo","accountId":"demo","runId":"demo-r2","seq":4,"reqId":"demo-onay-1","tur":"git.push","ozet":"git push"}}
+{"t":23,"not":"Kullanıcı kartta onaylar","olay":{"type":"permission_resolved","ts":23000,"provider":"demo","accountId":"demo","runId":"demo-r2","seq":5,"reqId":"demo-onay-1","izin":true}}
+{"t":24,"olay":{"type":"done","ts":24000,"provider":"demo","accountId":"demo","runId":"demo-r2","seq":6,"rapor":"Rapor hazır"}}
+{"t":26,"not":"6. Bakım projesi salondan ana ofise yürür","olay":{"type":"proje.durum","ts":26000,"projeId":"kampanya-sistemi","oncekiDurum":"beklemede","durum":"aktif","kaynak":"kullanici"}}
+{"t":27,"not":"Yan binada geçici pod kurulur","olay":{"type":"proje.durum","ts":27000,"projeId":"kuzey-insaat","oncekiDurum":"aktif","durum":"gecici","kaynak":"kullanici"}}
+{"t":28.5,"not":"6b. İş Kabul yeni işi dosyayla geçici poddaki sorumluya teslim eder","olay":{"type":"intake.teslim","ts":28500,"calisanId":"is-kabul","hedefCalisanId":"siralama-programi","projeId":"siralama-programi"}}
+{"t":30.5,"not":"6c. Kreatif Stüdyo resim çıktısı: masada önizleme","olay":{"type":"artifact.created","ts":30500,"calisanId":"gorsel-uretici","artifactId":"demo-artefakt-1","kind":"image"}}
+{"t":34,"not":"7. Arşivdeki proje çalıştırılır: kutu LED'i ve port hapı","olay":{"type":"calistir.durum","ts":34000,"projeId":"birlift","procId":"00000000-0000-4000-8000-000000004310","profilId":"dev","durum":"hazir","port":4310}}
+{"t":36,"olay":{"type":"gorev.bitti","ts":36000,"gorevId":"demo-gorev-1","calisanId":"genel-mudur","durum":"bitti"}}

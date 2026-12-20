@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key>
+  <string>com.meanval.ofis.mac</string>
+  <key>CFBundleName</key>
+  <string>ofis-mac</string>
+  <key>CFBundleVersion</key>
+  <string>1</string>
+  <key>CFBundleShortVersionString</key>
+  <string>0.1.0</string>
+  <key>NSCalendarsFullAccessUsageDescription</key>
+  <string>Meanval Ofis, önümüzdeki 14 günün takvim kayıtlarını yalnız bu Mac'te okur ve özetler; takvime yazmaz.</string>
+  <key>NSCalendarsUsageDescription</key>
+  <string>Meanval Ofis, önümüzdeki 14 günün takvim kayıtlarını yalnız bu Mac'te okur ve özetler; takvime yazmaz.</string>
+  <key>NSRemindersFullAccessUsageDescription</key>
+  <string>Meanval Ofis, tamamlanmamış anımsatıcıları yalnız bu Mac'te okur ve özetler; anımsatıcılara yazmaz.</string>
+  <key>NSRemindersUsageDescription</key>
+  <string>Meanval Ofis, tamamlanmamış anımsatıcıları yalnız bu Mac'te okur ve özetler; anımsatıcılara yazmaz.</string>
+</dict>
+</plist>

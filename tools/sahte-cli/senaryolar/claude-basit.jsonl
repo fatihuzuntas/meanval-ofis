@@ -1,0 +1,4 @@
+{"t":"stdout","veri":"{\"type\":\"system\",\"subtype\":\"init\",\"session_id\":\"sentetik-claude\"}"}
+{"t":"stdout","veri":"{\"type\":\"assistant\",\"message\":{\"role\":\"assistant\",\"content\":[{\"type\":\"text\",\"text\":\"Sentetik yanıt\"}]}}"}
+{"t":"stdout","veri":"{\"type\":\"result\",\"subtype\":\"success\",\"result\":\"Sentetik yanıt\",\"total_cost_usd\":0}"}
+{"t":"cikis","kod":0}

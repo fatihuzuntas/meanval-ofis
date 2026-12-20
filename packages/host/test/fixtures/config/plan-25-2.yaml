@@ -1,0 +1,31 @@
+# Plan §25.2 yapılandırma bloğu örneği (surum 4 kabuğuyla)
+surum: 4
+ofis: { ad: "Meanval Ofis", takmaAd: "Stüdyo Ofis", saatDilimi: Europe/Istanbul }
+kurumlar:
+  meanval: { ad: "Meanval", takmaAd: "Kurum A", renk: "#2F80ED" }
+  kisisel: { ad: "Kişisel", takmaAd: "Özel", renk: "#56CCF2" }
+projeler:
+  crm-vitrin: { kurum: meanval, durum: aktif }
+crm:
+  kaynak: crm-vitrin
+  tasiyici: admin-api
+  sir: ofis.showcase.service
+  yazmaVarsayilani: taslak
+finans: { yenilemeDk: 15 }
+vade: { pencereGun: [30, 7, 0] }
+github:
+  hesap: ornekkullanici
+  kapsam: [owner, org, collaborator, contributions, forks]
+  senkronSaat: 6
+  klonKoku: ~/MeanvalOfis/projeler
+  kullaniciDurumunuKoru: true
+yetenekler: { yoklamaSaat: 24, otomatikUretimTesti: false }
+simdi: { psGorunurSn: 5, psArkaPlanSn: 30, deployAktifSn: 15 }
+telegram:
+  etkin: false
+  sir: ofis.telegram.bot
+  sohbetSir: ofis.telegram.sohbet
+  gelenKomutlar: false
+  gunlukOzet: '09:00'
+  olaylar: [gunluk_ozet, payment_due, service_expiring, task_done, approval_pending, coolify_unhealthy, bill_due, kisisel_hatirlatma]
+  dugmeYaniti: false

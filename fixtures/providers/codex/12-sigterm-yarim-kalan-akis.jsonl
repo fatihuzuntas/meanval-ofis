@@ -1,0 +1,4 @@
+{"type":"thread.started","thread_id":"84a76576-fdc7-4b5c-8290-7f21379b126b"}
+{"type":"turn.started"}
+{"type":"item.completed","item":{"id":"item_0","type":"agent_message","text":"Komutu çalıştırıp bitmesini bekleyeceğim."}}
+{"type":"item.started","item":{"id":"item_1","type":"command_execution","command":"/bin/zsh -lc 'sh -c \"sleep 60\"'","aggregated_output":"","exit_code":null,"status":"in_progress"}}

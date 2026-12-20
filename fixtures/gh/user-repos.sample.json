@@ -1,0 +1,87 @@
+{
+  "_meta": {
+    "endpoint": "GET /user/repos?affiliation=owner,collaborator,organization_member&visibility=all&per_page=100",
+    "note": "Redakte yanit sekli ornegi (2 kayit); tam envanter degildir.",
+    "observedPages": 2,
+    "observedPageSizes": [
+      100,
+      29
+    ]
+  },
+  "samples": [
+    {
+      "id": 100001,
+      "node_id": "R_kgDO<REDAKTE_1>",
+      "name": "<REPO_SAHIP>",
+      "full_name": "<HESAP_ID>/<REPO_SAHIP>",
+      "private": true,
+      "owner": {
+        "login": "<HESAP_ID>",
+        "id": 200001,
+        "node_id": "U_kgDO<REDAKTE_1>",
+        "avatar_url": "https://avatars.githubusercontent.com/u/<REDAKTE>?v=4",
+        "html_url": "https://github.com/<HESAP_ID>",
+        "type": "User",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/<HESAP_ID>/<REPO_SAHIP>",
+      "description": null,
+      "fork": false,
+      "url": "https://api.github.com/repos/<HESAP_ID>/<REPO_SAHIP>",
+      "created_at": "2026-09-11T21:56:49Z",
+      "updated_at": "2026-09-25T21:28:11Z",
+      "pushed_at": "2026-11-20T22:01:11Z",
+      "clone_url": "https://github.com/<HESAP_ID>/<REPO_SAHIP>.git",
+      "ssh_url": "git@github.com:<HESAP_ID>/<REPO_SAHIP>.git",
+      "default_branch": "main",
+      "language": "Astro",
+      "archived": false,
+      "disabled": false,
+      "visibility": "private",
+      "permissions": {
+        "admin": true,
+        "maintain": true,
+        "push": true,
+        "triage": true,
+        "pull": true
+      }
+    },
+    {
+      "id": 100002,
+      "node_id": "R_kgDO<REDAKTE_2>",
+      "name": "<REPO_ORTAK>",
+      "full_name": "<DIGER_HESAP_ID>/<REPO_ORTAK>",
+      "private": true,
+      "owner": {
+        "login": "<DIGER_HESAP_ID>",
+        "id": 200002,
+        "node_id": "U_kgDO<REDAKTE_2>",
+        "avatar_url": "https://avatars.githubusercontent.com/u/<REDAKTE>?v=4",
+        "html_url": "https://github.com/<DIGER_HESAP_ID>",
+        "type": "User",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/<DIGER_HESAP_ID>/<REPO_ORTAK>",
+      "description": null,
+      "fork": false,
+      "url": "https://api.github.com/repos/<DIGER_HESAP_ID>/<REPO_ORTAK>",
+      "created_at": "2025-12-31T20:06:22Z",
+      "updated_at": "2025-12-31T21:54:05Z",
+      "pushed_at": "2025-12-31T21:54:01Z",
+      "clone_url": "https://github.com/<DIGER_HESAP_ID>/<REPO_ORTAK>.git",
+      "ssh_url": "git@github.com:<DIGER_HESAP_ID>/<REPO_ORTAK>.git",
+      "default_branch": "main",
+      "language": "JavaScript",
+      "archived": false,
+      "disabled": false,
+      "visibility": "private",
+      "permissions": {
+        "admin": false,
+        "maintain": false,
+        "push": true,
+        "triage": true,
+        "pull": true
+      }
+    }
+  ]
+}

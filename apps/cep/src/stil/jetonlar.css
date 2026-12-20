@@ -1,0 +1,57 @@
+/* Tasarım jetonları: masaüstü apps/desktop/src/renderer/tasarim/jetonlar.css değerlerinin kopyası (light-dark). */
+:root {
+  color-scheme: light dark;
+  --t-zemin: light-dark(#f4f5f7, #14161a);
+  --t-yuzey: light-dark(#ffffff, #1d2026);
+  --t-yuzey-2: light-dark(#eef0f3, #262a31);
+  --t-cizgi: light-dark(#c5cad3, #3a3f48);
+  --t-cizgi-guclu: light-dark(#7c8492, #6f7785);
+  --t-metin: light-dark(#1b1e24, #e6e8eb);
+  --t-soluk: light-dark(#59606c, #a3a9b2);
+  --t-odak: light-dark(#1a5fd0, #8ab4ff);
+  --t-iyi-zemin: light-dark(#e3f5ea, #17301f);
+  --t-iyi-metin: light-dark(#14603a, #7fd6a0);
+  --t-iyi-cizgi: light-dark(#3f9a68, #3d8f5e);
+  --t-iyi-dolu: light-dark(#1e8a52, #4caf7a);
+  --t-hata-zemin: light-dark(#fde8e7, #3b1c1b);
+  --t-hata-metin: light-dark(#a12622, #ff9d98);
+  --t-hata-cizgi: light-dark(#d0605b, #b34d49);
+  --t-hata-dolu: light-dark(#c9352f, #ef5f5a);
+  --t-uyari-zemin: light-dark(#fdf1d6, #3b3118);
+  --t-uyari-metin: light-dark(#7a5200, #f0cf8a);
+  --t-uyari-cizgi: light-dark(#a87c12, #9a7a26);
+  --t-uyari-dolu: light-dark(#a66f00, #e0a93a);
+  --t-surec-zemin: light-dark(#e2edff, #16294a);
+  --t-surec-metin: light-dark(#1a4fa8, #9cc2ff);
+  --t-surec-cizgi: light-dark(#5a8fe0, #3f74c9);
+  --t-surec-dolu: light-dark(#2f6fdd, #4d94ff);
+  --t-durgun-zemin: light-dark(#eceef2, #2a2e36);
+  --t-durgun-metin: light-dark(#454b57, #c3c8d0);
+  --t-durgun-cizgi: light-dark(#7c8492, #6f7785);
+  --t-durgun-dolu: light-dark(#6b7280, #9aa0a9);
+  --t-bilinmiyor-zemin: light-dark(#f4f5f7, #22252b);
+  --t-bilinmiyor-metin: light-dark(#555c69, #b5bac3);
+  --t-bilinmiyor-cizgi: light-dark(#7c8492, #6f7785);
+  --t-bilinmiyor-dolu: light-dark(#7c8492, #8b919b);
+  --t-sg-claude-zemin: light-dark(#fbe9e0, #3a2218);
+  --t-sg-claude-metin: light-dark(#8f3f1c, #f2b094);
+  --t-sg-claude-cizgi: light-dark(#c96a45, #b0623f);
+  --t-sg-claude-dolu: light-dark(#b9532c, #d97757);
+  --t-sg-agy-zemin: light-dark(#e3edff, #172a4d);
+  --t-sg-agy-metin: light-dark(#1a4fa8, #a9c8ff);
+  --t-sg-agy-cizgi: light-dark(#5a8fe0, #3f74c9);
+  --t-sg-agy-dolu: light-dark(#2f6fdd, #4c8df6);
+  --t-sg-codex-zemin: light-dark(#eceef2, #2a2e36);
+  --t-sg-codex-metin: light-dark(#3a404b, #d5d9df);
+  --t-sg-codex-cizgi: light-dark(#7c8492, #6f7785);
+  --t-sg-codex-dolu: light-dark(#454b57, #c3c8d0);
+  --t-vurgu: var(--t-durgun-dolu);
+  /* Cep'e özgü: marka degradesi (simge), dokunma hedefi, gölge. */
+  --c-marka-1: #1b2a5e;
+  --c-marka-2: #4a2a86;
+  --c-marka-acik: light-dark(#4a3aa6, #c9a8ff);
+  --c-hedef: 48px;
+  --c-yaricap: 14px;
+  --c-golge-renk: light-dark(rgb(20 22 26 / 0.1), rgb(0 0 0 / 0.45));
+  --c-gezinme-yuksekligi: 64px;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "kukla-monorepo",
+  "private": true,
+  "scripts": { "dev": "turbo dev" },
+  "devDependencies": { "turbo": "2.0.0" }
+}

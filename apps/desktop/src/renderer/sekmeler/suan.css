@@ -1,0 +1,13 @@
+/* Şu An, günlük brifing ve haftalık özet kartları: etiket–değer ızgarası; yalnız --t-* jetonları. */
+.ozet-karti > h3 { margin-bottom: 8px; }
+.ozet-izgara { display: grid; grid-template-columns: minmax(7rem, 40%) 1fr; column-gap: 16px; margin: 0; }
+.ozet-izgara > div { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--t-cizgi); min-width: 0; }
+.ozet-izgara > div:last-child { border-bottom: 0; }
+.ozet-izgara dt { color: var(--t-soluk); font-size: 13px; }
+.ozet-izgara dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.ozet-izgara strong, .ozet-karti p strong { color: var(--t-marka-metin); font-variant-numeric: tabular-nums; font-weight: 600; }
+.ozet-karti > p { margin: 6px 0; }
+.suan-suzgec { margin: 0 0 12px; }
+.suan-suzgec label { color: var(--t-soluk); font-size: 13px; }
+.suan-yenile { display: inline-flex; gap: 8px; align-items: center; margin-inline-start: auto; }
+@media (max-width: 600px) { .ozet-izgara > div { grid-column: 1 / -1; grid-template-columns: 1fr; row-gap: 2px; } }

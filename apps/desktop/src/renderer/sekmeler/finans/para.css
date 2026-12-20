@@ -1,0 +1,42 @@
+/* Para ekranları (Finans, Vadeler, Müşteriler): yalnız --t-* jetonları. */
+.para-bolum { display: flex; flex-direction: column; gap: 12px; margin-block-start: 24px; }
+.para-bolum > h3 { margin: 0; }
+.para-arama { margin-block: 16px 8px; max-inline-size: 420px; }
+.para-hatalar { display: flex; flex-direction: column; gap: 8px; }
+.para-hatalar .t-serit { align-items: center; }
+.para-durum { margin-bottom: 8px; }
+
+/* Salt okunur sayaç: çerçevesiz, düz metrik; tıklanamaz görünür. */
+.para-sayac .t-sayac { background: var(--t-yuzey-2); border-color: transparent; }
+
+/* Tıklanabilir dilim süzgeci: bitişik segment düğmeleri, hover ve seçili durumlu. */
+.para-segment { display: flex; flex-wrap: wrap; gap: 4px; margin-block: 8px; padding: 4px; background: var(--t-yuzey-2); border: 1px solid var(--t-cizgi); border-radius: 10px; inline-size: fit-content; max-inline-size: 100%; }
+.para-segment .t-sayac { padding: 0; background: transparent; border: 0; border-radius: 6px; }
+.para-segment .t-sayac > button { display: flex; align-items: center; gap: 8px; min-block-size: 36px; padding: 4px 12px; background: transparent; border: 0; border-radius: 6px; color: inherit; cursor: pointer; }
+.para-segment .t-sayac > button:hover { background: var(--t-yuzey); }
+.para-segment .t-sayac > button:focus-visible { outline: 2px solid var(--t-odak); outline-offset: 1px; }
+.para-segment .t-sayac > button[aria-pressed="true"] { background: var(--t-yuzey); box-shadow: 0 0 0 1px var(--t-marka); font-weight: 600; }
+.para-segment .t-sayac-sayi { font-size: 16px; }
+
+/* Metrik kartı: üst vurgu şeridi yok, düz yüzey. */
+.para-metrik[data-vurgu] { border-block-start-width: 1px; background: var(--t-yuzey); }
+.para-metrik .t-kart-baslik { font-size: 12px; font-weight: 500; color: var(--t-soluk); }
+
+/* Ortak tablo dili: soluk küçük başlık, ince ayırıcı, sayılar sağa yaslı. */
+.vade-tablosu, .musteri-tablo, .para-tablo { margin-block: 8px 16px; }
+.para-tablo thead th, .vade-tablosu thead th, .musteri-tablo thead th { font-size: 11px; font-weight: 500; letter-spacing: .02em; color: var(--t-soluk); text-transform: uppercase; border-bottom: 1px solid var(--t-cizgi); }
+.para-tablo td, .para-tablo tbody th, .vade-tablosu td, .musteri-tablo td, .musteri-tablo tbody th { border-bottom: 1px solid color-mix(in oklab, var(--t-cizgi) 55%, transparent); }
+.para-tablo tbody tr:hover { background: color-mix(in oklab, var(--t-yuzey-2) 60%, transparent); }
+.vade-tablosu .sayi, .musteri-tablo .sayi, .para-tablo .sayi { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Fatura / abonelik ekle açılır bölümü (yalnız Vadeler). */
+.vade-ekle.t-acilir { margin-block-start: 16px; }
+.vade-ekle.t-acilir > summary { padding-block: 4px; list-style-position: inside; }
+.vade-ekle.t-acilir > summary:hover { color: var(--t-marka); }
+.vade-ekle.t-acilir[open] > summary { margin-block-end: 12px; padding-block-end: 8px; border-bottom: 1px solid var(--t-cizgi); }
+
+/* Tüm kayıtlar: ay grubu başlığı ve grup toplamı. */
+.dokum-ay { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-block: 12px 0; font-size: 14px; font-weight: 600; }
+.dokum-ay .t-meta { font-weight: 400; }
+.dokum-ozet { display: flex; flex-wrap: wrap; gap: 12px; }
+.dokum-ozet > * { flex: 1 1 220px; }

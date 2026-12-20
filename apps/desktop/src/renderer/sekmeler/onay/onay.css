@@ -1,0 +1,8 @@
+.oneri-listesi { display: grid; gap: 1rem; list-style: none; padding: 0; }
+dialog:modal { overscroll-behavior: contain; max-width: min(36rem, 90vw); }
+dialog::backdrop { overflow: hidden; overscroll-behavior: contain; background: rgb(0 0 0 / 55%); }
+.oneri-girdi { display: grid; gap: 0.5rem; max-inline-size: 28rem; }
+.oneri-girdi label { display: grid; gap: 2px; }
+.oneri-girdi fieldset { display: flex; flex-wrap: wrap; gap: 0.75rem; border: 0; padding: 0; margin: 0; }
+.oneri-girdi fieldset label { display: inline-flex; gap: 4px; align-items: center; }
+.oneri-kacan-gun { margin-block: 0.5rem; }

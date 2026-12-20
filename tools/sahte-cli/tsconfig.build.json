@@ -1,0 +1,10 @@
+{
+  "extends": "../../tsconfig.build.base.json",
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": true,
+    "rootDir": "src",
+    "outDir": "dist"
+  },
+  "include": ["src"]
+}

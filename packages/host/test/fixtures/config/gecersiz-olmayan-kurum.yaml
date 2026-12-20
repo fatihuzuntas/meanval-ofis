@@ -1,0 +1,12 @@
+surum: 4
+ofis:
+  ad: "Meanval Ofis"
+kurumlar:
+  meanval:
+    ad: "Meanval"
+  kisisel:
+    ad: "Kişisel"
+projeler:
+  bilinmeyen-is:
+    kurum: olmayan-kurum
+    durum: aktif

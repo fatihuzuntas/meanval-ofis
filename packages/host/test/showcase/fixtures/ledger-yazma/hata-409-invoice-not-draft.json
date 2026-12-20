@@ -1,0 +1,7 @@
+{
+  "code": "invoice_not_draft",
+  "request_id": "00000000-0000-4000-8000-000000000194",
+  "details": {
+    "status": "kesildi"
+  }
+}

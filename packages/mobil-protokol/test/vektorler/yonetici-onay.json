@@ -1,0 +1,19 @@
+{
+  "aciklama": "yoneticiOnayMetni vektoru; Swift kok yardimcisi (tools/meanval-kok) ayni alanlarla dogrulamalidir. Test anahtari yalniz test icindir.",
+  "gizliPkcs8": "MC4CAQAwBQYDK2VwBCIEIEqpAE9hs36y2Zeooa3ZtLAtyu-JWS0TyxWV9L_eV4Kp",
+  "acik": "KUwqsmWLekSajMWdf33PGE9UyPFDZbV-oOJfX8Cvsp0",
+  "parmakIzi": "f335 a378 0c89 8caa 1501 54ca 54c4 4446",
+  "istek": {
+    "makineId": "M3k1n3-Kimligi_0123456789ab",
+    "istekId": "Aq1Bw2Ce3Dr4Ef5Gt6Hy7u",
+    "nonce": "Nn0Oo1Pp2Qq3Rr4Ss5Tt6Uu7Vv8",
+    "bitisMs": 1796900000000,
+    "sureSn": 120,
+    "cwd": "/Users/ornek/proje",
+    "komut": "launchctl kickstart -k system/com.ornek.servis"
+  },
+  "cwdSha256": "b83edc44565a3fc84374393049275c48f87acb01a56e4f5907a207a8745dc792",
+  "komutSha256": "7bd37e3b22018cc29941d5b06d8591eb50bf0b32a58d3a74c7c21765490600aa",
+  "onayMetni": "meanval-kok/v1/onay\nM3k1n3-Kimligi_0123456789ab\nAq1Bw2Ce3Dr4Ef5Gt6Hy7u\nNn0Oo1Pp2Qq3Rr4Ss5Tt6Uu7Vv8\n1796900000000\n120\nb83edc44565a3fc84374393049275c48f87acb01a56e4f5907a207a8745dc792\n7bd37e3b22018cc29941d5b06d8591eb50bf0b32a58d3a74c7c21765490600aa",
+  "imza": "WLUx1CL160B0cpGRF-zSBAX52mN4WoqvA2jEYpXlDZjX-P2jBl2N_B3gkIcfUMcEPdqkmCGfT7fFUA7FVBd8CA"
+}

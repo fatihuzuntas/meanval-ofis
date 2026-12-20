@@ -1,0 +1,12 @@
+# spikes/ bilinçli olarak dışarıda
+packages:
+  - apps/*
+  - packages/*
+  - tools/*
+allowBuilds:
+  electron: true
+  esbuild: true
+  # Prebuild (prebuilds/darwin-arm64) tarball'da; derleme betiği gerekmez.
+  node-pty: false
+  # Yalnız Windows kurucusu; macOS paketlemede gerekmez.
+  electron-winstaller: false

@@ -1,0 +1,82 @@
+{
+  "_meta": {
+    "endpoint": "GET /orgs/<ORG>/repos?type=all&per_page=100",
+    "note": "Redakte yanit sekli ornegi (2 kayit). SSO/erisim kisiti X-GitHub-SSO basligi ve HTTP 403/bos liste ile izlenir."
+  },
+  "samples": [
+    {
+      "id": 100010,
+      "node_id": "R_kgDO<REDAKTE_10>",
+      "name": "<ORG_REPO_1>",
+      "full_name": "<ORG_1>/<ORG_REPO_1>",
+      "private": false,
+      "owner": {
+        "login": "<ORG_1>",
+        "id": 200010,
+        "node_id": "O_kgDO<REDAKTE_10>",
+        "avatar_url": "https://avatars.githubusercontent.com/u/<REDAKTE>?v=4",
+        "html_url": "https://github.com/<ORG_1>",
+        "type": "Organization",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/<ORG_1>/<ORG_REPO_1>",
+      "description": "<ACIKLAMA_REDAKTE>",
+      "fork": false,
+      "url": "https://api.github.com/repos/<ORG_1>/<ORG_REPO_1>",
+      "created_at": "2022-07-02T18:34:39Z",
+      "updated_at": "2024-07-20T10:53:09Z",
+      "pushed_at": "2023-04-26T09:36:25Z",
+      "clone_url": "https://github.com/<ORG_1>/<ORG_REPO_1>.git",
+      "ssh_url": "git@github.com:<ORG_1>/<ORG_REPO_1>.git",
+      "default_branch": "main",
+      "language": "Python",
+      "archived": false,
+      "disabled": false,
+      "visibility": "public",
+      "permissions": {
+        "admin": false,
+        "maintain": false,
+        "push": false,
+        "triage": false,
+        "pull": true
+      }
+    },
+    {
+      "id": 100011,
+      "node_id": "R_kgDO<REDAKTE_11>",
+      "name": "<ORG_REPO_2>",
+      "full_name": "<ORG_1>/<ORG_REPO_2>",
+      "private": false,
+      "owner": {
+        "login": "<ORG_1>",
+        "id": 200011,
+        "node_id": "O_kgDO<REDAKTE_11>",
+        "avatar_url": "https://avatars.githubusercontent.com/u/<REDAKTE>?v=4",
+        "html_url": "https://github.com/<ORG_1>",
+        "type": "Organization",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/<ORG_1>/<ORG_REPO_2>",
+      "description": "<ACIKLAMA_REDAKTE>",
+      "fork": false,
+      "url": "https://api.github.com/repos/<ORG_1>/<ORG_REPO_2>",
+      "created_at": "2022-11-11T16:08:19Z",
+      "updated_at": "2022-11-11T16:08:26Z",
+      "pushed_at": "2023-03-22T14:43:33Z",
+      "clone_url": "https://github.com/<ORG_1>/<ORG_REPO_2>.git",
+      "ssh_url": "git@github.com:<ORG_1>/<ORG_REPO_2>.git",
+      "default_branch": "main",
+      "language": "Python",
+      "archived": false,
+      "disabled": false,
+      "visibility": "public",
+      "permissions": {
+        "admin": false,
+        "maintain": false,
+        "push": false,
+        "triage": false,
+        "pull": true
+      }
+    }
+  ]
+}

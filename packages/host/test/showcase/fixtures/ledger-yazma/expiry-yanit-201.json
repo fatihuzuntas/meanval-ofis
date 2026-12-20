@@ -1,0 +1,16 @@
+{
+  "replay": false,
+  "mutation_key": "ornek:expiry:0001",
+  "receipt_id": "99999999-9999-4999-8999-999999999999",
+  "created_at": "2026-11-25T09:00:01.000Z",
+  "result": {
+    "service_id": "33333333-3333-4333-8333-333333333333",
+    "previous_period_end": "2027-03-01",
+    "period_end": "2028-03-01",
+    "expiry_source": "rdap",
+    "expiry_verified_at": "2026-11-25T09:00:00.000Z",
+    "revision": 3,
+    "changed": true
+  },
+  "request_id": "77777777-7777-4777-8777-777777777777"
+}
