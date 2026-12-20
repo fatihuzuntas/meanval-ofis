@@ -108,7 +108,7 @@ bash $S/psi.sh --strateji ikisi https://site.com
 | Bayrak | Ne yapar |
 |---|---|
 | `--strateji mobile\|desktop\|ikisi` | Varsayılan `ikisi` |
-| `PSI_API_KEY` (ortam değişkeni) | Google Cloud'da PageSpeed Insights API anahtarı. URL'ye değil `X-goog-api-key` başlığına konur. **Anahtarsız istekler paylaşılan kotayı kullanır ve sık sık 429 döner** (Aralık 2026'da anahtarsız günlük kota 0 ölçüldü) |
+| `PSI_API_KEY` (ortam değişkeni) | Google Cloud'da PageSpeed Insights API anahtarı. URL'ye değil `X-goog-api-key` başlığına konur. **Anahtarsız istekler paylaşılan kotayı kullanır ve sık sık 429 döner** (Aralık 2026'da anahtarsız günlük kota 0 ölçüldü). Ortamda yoksa claude-seo kuruluysa onun `~/.config/claude-seo/google-api.json` dosyasındaki `api_key` kullanılır (yol `CLAUDE_SEO_GOOGLE_AYAR` ile değişir) |
 
 Not: `psi.sh` URL'yi Google'a gönderir; yalnız herkese açık siteler için kullanın.
 

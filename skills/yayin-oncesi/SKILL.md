@@ -54,7 +54,8 @@ Sitemap (index dahil) veya iç bağlantılardan örnek sayfa alır; 4 paralel, n
 ```bash
 bash <skill-dizini>/scripts/psi.sh --strateji ikisi <url>
 ```
-`PSI_API_KEY` ortamda yoksa paylaşılan kota kullanılır ve 429 dönebilir; çıkış 3 = ölçülemedi.
+Anahtar sırası: `PSI_API_KEY` ortam değişkeni, yoksa claude-seo'nun `~/.config/claude-seo/google-api.json`
+dosyasındaki `api_key`. İkisi de yoksa paylaşılan kota kullanılır ve 429 dönebilir; çıkış 3 = ölçülemedi.
 O zaman raporda "PSI ölçülemedi" yaz ve kullanıcıya anahtar ya da https://pagespeed.web.dev/ öner.
 
 **2d. Ajan hazırlığı — Cloudflare** (herkese açıksa). Cloudflare'in "Is It Agent Ready" MCP aracı

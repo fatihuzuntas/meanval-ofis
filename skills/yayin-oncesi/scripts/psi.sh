@@ -3,6 +3,8 @@
 # Kullanım: psi.sh [--strateji mobile|desktop|ikisi] <url>
 #   --strateji  varsayılan: ikisi (önce mobil, sonra masaüstü)
 # Anahtar: PSI_API_KEY ortam değişkeni varsa X-goog-api-key başlığıyla gönderilir (URL'ye yazılmaz).
+#   Yoksa claude-seo'nun Google ayarındaki api_key okunur (CLAUDE_SEO_GOOGLE_AYAR,
+#   varsayılan ~/.config/claude-seo/google-api.json); anahtar ikinci bir yere kopyalanmaz.
 #   Anahtarsız istekler Google'ın paylaşılan kotasını kullanır; kota 0 veya dolu olabilir.
 # Not: URL Google'a gönderilir; yalnız herkese açık siteler için kullanın.
 # Bağımlılık: bash 3.2+, curl ve jq ya da python3.
@@ -48,7 +50,21 @@ TMP=$(mktemp -d 2>/dev/null || mktemp -d -t yayinoncesipsi)
 trap 'rm -rf "$TMP"' EXIT
 
 printf '%sPageSpeed Insights:%s %s\n' "$C_H" "$C_0" "$URL"
-info "Not: URL Google'a (PageSpeed Insights API) gönderiliyor. Anahtar: $([ -n "${PSI_API_KEY:-}" ] && echo 'PSI_API_KEY' || echo 'yok (paylaşılan kota)')"
+ANAHTAR_KAYNAK='yok (paylaşılan kota)'
+if [ -n "${PSI_API_KEY:-}" ]; then
+  ANAHTAR_KAYNAK='PSI_API_KEY'
+else
+  CS_AYAR="${CLAUDE_SEO_GOOGLE_AYAR:-$HOME/.config/claude-seo/google-api.json}"
+  if [ -r "$CS_AYAR" ]; then
+    if [ "$JT" = jq ]; then
+      PSI_API_KEY=$(jq -r '.api_key // empty' "$CS_AYAR" 2>/dev/null)
+    else
+      PSI_API_KEY=$(python3 -I -c 'import json,sys; v=json.load(open(sys.argv[1])).get("api_key"); print(v if isinstance(v,str) else "")' "$CS_AYAR" 2>/dev/null)
+    fi
+    [ -n "${PSI_API_KEY:-}" ] && ANAHTAR_KAYNAK='claude-seo Google ayarı'
+  fi
+fi
+info "Not: URL Google'a (PageSpeed Insights API) gönderiliyor. Anahtar: $ANAHTAR_KAYNAK"
 
 # urlenc METİN — RFC 3986 ayrılmamış karakterler dışındakileri %XX yapar
 urlenc() {
